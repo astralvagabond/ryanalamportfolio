@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Alam — 3D Design Portfolio</title>
+<meta name="description" content="3D design portfolio of Ryan Alam — Fusion 360 parametric CAD, Blender product visualization, and 3D-printed prototypes. Based in Markham/Toronto.">
+<meta name="author" content="Ryan Alam">
+<meta name="keywords" content="3D design, Fusion 360, Blender, product visualization, CAD, prototyping, Markham, Toronto">
+<meta property="og:title" content="Ryan Alam — 3D Design Portfolio">
+<meta property="og:description" content="Fusion 360 parametric CAD, Blender product visualization, and physical prototyping. Markham/Toronto.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ryan Alam — 3D Design Portfolio">
+<meta name="twitter:description" content="Fusion 360 parametric CAD, Blender product visualization, and physical prototyping.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a0a0f'/><text y='.9em' font-size='80' x='10'>⬡</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent-orange: #ff6b35;
+    --accent-cyan: #00d9e0;
+    --accent-purple: #9b5de5;
+    --accent-lime: #b8ff3c;
+    --text: #e8e8f0;
+    --muted: #5a5a72;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.35;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 60px 60px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 30px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(48px, 6vw, 80px);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo span {
+    display: block;
+    font-size: 0.35em;
+    letter-spacing: 0.2em;
+    background: none;
+    -webkit-text-fill-color: var(--muted);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+  }
+
+  .header-meta {
+    text-align: right;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .header-meta .version { color: var(--accent-lime); font-weight: 700; }
+  .header-meta .contact { color: var(--accent-cyan); }
+
+  /* ── CONTROLS ── */
+  .controls {
+    display: flex;
+    gap: 12px;
+    padding: 24px 60px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+  .btn.primary { background: var(--accent-orange); border-color: var(--accent-orange); color: #000; font-weight: 700; }
+  .btn.primary:hover { background: #ff8c5a; border-color: #ff8c5a; color: #000; }
+
+  .filter-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-left: 8px;
+  }
+
+  .filter-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent-purple);
+    color: var(--accent-purple);
+    background: rgba(155,93,229,0.08);
+  }
+
+  /* ── GALLERY ── */
+  .gallery {
+    padding: 40px 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2px;
+  }
+
+  .card {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:hover .canvas-wrap canvas { transform: scale(1.04); }
+  .card:hover .card-overlay { opacity: 1; }
+  .card:hover .card-actions { transform: translateY(0); opacity: 1; }
+
+  .canvas-wrap {
+    width: 100%; aspect-ratio: 4/3; overflow: hidden; position: relative;
+  }
+  .canvas-wrap canvas {
+    width: 100%; height: 100%; display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(10,10,15,0.95) 100%);
+    opacity: 0; transition: opacity 0.3s ease;
+  }
+
+  .card-info {
+    padding: 16px 20px 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .card-name {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .card-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .card-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    padding: 4px 8px;
+    text-transform: uppercase;
+    border: 1px solid;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-actions {
+    position: absolute;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    opacity: 0;
+    transition: all 0.25s ease;
+    display: flex;
+    gap: 8px;
+  }
+
+  .action-btn {
+    background: rgba(10,10,15,0.9);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 8px 14px;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.15s;
+    backdrop-filter: blur(8px);
+  }
+  .action-btn:hover { background: var(--accent-cyan); color: #000; border-color: var(--accent-cyan); }
+
+  .stats-row {
+    display: flex;
+    gap: 16px;
+    padding: 3px 20px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .stat-item span { color: var(--text); font-weight: 700; }
+
+  .complexity-bar {
+    position: absolute; bottom: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+    transition: width 0.4s ease;
+  }
+
+  /* Software badge colors */
+  .badge-blender { color: var(--accent-orange); border-color: var(--accent-orange); }
+  .badge-fusion  { color: var(--accent-cyan);   border-color: var(--accent-cyan); }
+  .badge-both    { color: var(--accent-lime);    border-color: var(--accent-lime); }
+  .badge-product { color: var(--accent-purple);  border-color: var(--accent-purple); }
+
+  /* Impact metric chip */
+  .impact-chip {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: rgba(10,10,15,0.88);
+    border: 1px solid var(--accent-lime);
+    backdrop-filter: blur(6px);
+    padding: 6px 10px;
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 58px;
+  }
+  .impact-val {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--accent-lime);
+    letter-spacing: 0.04em;
+  }
+  .impact-lbl {
+    font-family: 'Space Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 30px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  #project-count { color: var(--accent-orange); font-weight: 700; }
+
+  /* ── MODAL ── */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(5,5,10,0.92);
+    z-index: 1000;
+    display: none; place-items: center;
+    backdrop-filter: blur(6px);
+  }
+  .modal-bg.open { display: grid; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    max-width: 700px; width: 90%;
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(16px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-canvas-wrap { width: 100%; aspect-ratio: 16/9; overflow: hidden; }
+  .modal-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+
+  .modal-body { padding: 28px 32px; }
+
+  .modal-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px; letter-spacing: 0.05em; line-height: 1; margin-bottom: 8px;
+  }
+
+  .modal-desc {
+    color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 20px;
+    border-left: 2px solid var(--border); padding-left: 16px;
+  }
+
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  .modal-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border); margin-bottom: 24px;
+  }
+  .modal-stat { background: var(--bg); padding: 14px 16px; font-family: 'Space Mono', monospace; }
+  .modal-stat .val { font-size: 20px; font-weight: 700; color: var(--text); display: block; }
+  .modal-stat .lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-top: 2px; display: block; }
+
+  .modal-footer { display: flex; justify-content: space-between; align-items: center; }
+
+  .close-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); font-family: 'Space Mono', monospace;
+    font-size: 10px; padding: 10px 20px; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.08em; transition: all 0.15s;
+  }
+  .close-btn:hover { border-color: var(--accent-orange); color: var(--accent-orange); }
+
+  @media (max-width: 600px) {
+    header, .controls, .gallery, footer { padding-left: 20px; padding-right: 20px; }
+    .gallery { grid-template-columns: 1fr; }
+    .modal-stats { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    Ryan Alam
+    <span>// 3D Design Portfolio</span>
+  </div>
+  <div class="header-meta">
+    <div>Blender <span class="version">4.x</span> &nbsp;·&nbsp; Fusion <span class="version">360</span></div>
+    <div>Parametric · Sculpting · Product Viz</div>
+    <div class="contact">ryanalam220@gmail.com · Markham/Toronto</div>
+    <div id="ts" style="color:var(--accent-lime)"></div>
+  </div>
+</header>
+
+<div class="controls">
+  <button class="btn primary" onclick="generateAll()">⟳ Regenerate All</button>
+  <button class="btn" onclick="addProject()">+ Add Random</button>
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" data-filter="all"       onclick="setFilter(this,'all')">All</button>
+  <button class="filter-btn"        data-filter="blender"   onclick="setFilter(this,'blender')">Blender</button>
+  <button class="filter-btn"        data-filter="fusion"    onclick="setFilter(this,'fusion')">Fusion 360</button>
+  <button class="filter-btn"        data-filter="product"   onclick="setFilter(this,'product')">Product Viz</button>
+  <button class="filter-btn"        data-filter="organic"   onclick="setFilter(this,'organic')">Organic</button>
+  <button class="filter-btn"        data-filter="mechanical" onclick="setFilter(this,'mechanical')">Mechanical</button>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<footer>
+  <div>RYAN ALAM DESIGN · <span id="project-count">0</span> PROJECTS LOADED</div>
+  <div style="color:var(--accent-lime); font-family:'Space Mono',monospace; font-size:10px">BLENDER 4.x · FUSION 360 · MARKHAM / TORONTO</div>
+</footer>
+
+<div class="modal-bg" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner">
+    <div class="modal-canvas-wrap"><canvas id="modal-canvas"></canvas></div>
+    <div class="modal-body">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-desc"  id="modal-desc"></div>
+      <div class="modal-tags"  id="modal-tags"></div>
+      <div class="modal-stats" id="modal-stats"></div>
+      <div class="modal-footer">
+        <div class="modal-tags" id="modal-sw"></div>
+        <button class="close-btn" onclick="document.getElementById('modal').classList.remove('open')">✕ Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Seeded RNG ────────────────────────────────────────────────────────────────
+const RNG = seed => { let s=seed; return ()=>{ s=(s*1664525+1013904223)&0xFFFFFFFF; return (s>>>0)/0xFFFFFFFF; }; };
+const randInt = (r,a,b) => Math.floor(r()*(b-a+1))+a;
+
+// ── Project definitions ───────────────────────────────────────────────────────
+const PROJECTS = [
+  // ── BLENDER ──
+  {
+    name:"Organic Character Head",
+    sw:"blender", filter:"organic",
+    badge:"BLENDER", badgeClass:"badge-blender",
+    typeLabel:"Blender · Sculpt",
+    desc:"Dynamic-topology sculpt of a stylised character head. Multiresolution modifier used for high-frequency detail — pores, wrinkles, and micro-surface variation. Retopologised to clean quad flow and rendered in Cycles with SSS skin shader.",
+    tags:["Sculpting","Dyntopo","Retopo","Cycles","SSS","Multiresolution"]
+  },
+  {
+    name:"Torus Knot Study",
+    sw:"blender", filter:"organic",
+    badge:"BLENDER", badgeClass:"badge-blender",
+    typeLabel:"Blender · Abstract",
+    desc:"Animated torus knot morphing between topological states via shape keys and driver-linked noise. Iridescent holographic procedural shader built entirely in the node editor — no textures.",
+    tags:["Shape Keys","Drivers","Procedural Shader","Cycles","Iridescent","Animation"]
+  },
+  {
+    name:"Membrane Cloth Study",
+    sw:"blender", filter:"organic",
+    badge:"BLENDER", badgeClass:"badge-blender",
+    typeLabel:"Blender · Simulation",
+    desc:"Cloth simulation frozen mid-ripple through a baked cache. Translucent skin-like material with subsurface colour bleed. Studied tension surface behaviour and self-collision for organic product applications.",
+    tags:["Cloth Sim","SSS","Translucency","Bake","EEVEE Next"]
+  },
+  {
+    name:"Product: Earbuds",
+    sw:"blender", filter:"product",
+    badge:"PRODUCT VIZ", badgeClass:"badge-product",
+    typeLabel:"Blender · Product Render",
+    desc:"CMF-focused concept render of a wireless earbud housing. Informed by competitive product research across the audio category. Anisotropic plastic shader with soft studio HDRI — three-point lighting setup with key, fill and rim.",
+    tags:["Product Viz","EEVEE Next","Anisotropic","CMF","Studio HDRI","Competitive Research"]
+  },
+  {
+    name:"Hard-Surface Bracket",
+    sw:"blender", filter:"mechanical",
+    badge:"BLENDER", badgeClass:"badge-blender",
+    typeLabel:"Blender · Hard Surface",
+    desc:"Automotive-adjacent structural bracket with chamfered edges, bolt-hole arrays, and surface panelling. Modelled using the bevel modifier workflow. Exported as OBJ for hypothetical manufacturing review and stress visualisation.",
+    tags:["Hard Surface","Bevel","Chamfer","OBJ Export","Cycles","Metal Shader"]
+  },
+  {
+    name:"Spore Colony Macro",
+    sw:"blender", filter:"organic",
+    badge:"BLENDER", badgeClass:"badge-blender",
+    typeLabel:"Blender · Nature Sim",
+    desc:"Microscopic fungi colony at macro scale. Hair-particle system for spore tendrils with procedural bump caps and a damp-earth substrate material. Cycles path-traced with volumetric fog for depth.",
+    tags:["Hair Particles","Particle Scatter","Macro","Cycles","Volumetrics","Procedural"]
+  },
+  {
+    name:"Subdivision Surface Vessel",
+    sw:"blender", filter:"organic",
+    badge:"BLENDER", badgeClass:"badge-blender",
+    typeLabel:"Blender · SubD",
+    desc:"Freeform vessel shape exploring clean topology for smooth subdivision deformation. Ceramic-inspired matte material with slight SSS translucency at thin wall edges. Rendered in Cycles on a neutral ground plane.",
+    tags:["SubD","Topology","Cycles","Ceramic Shader","SSS","Lighting Study"]
+  },
+
+  // ── FUSION 360 ──
+  {
+    name:"Ergonomic Handle v4",
+    sw:"fusion", filter:"mechanical",
+    badge:"FUSION 360", badgeClass:"badge-fusion",
+    typeLabel:"Fusion 360 · Parametric",
+    desc:"Parametric grip model for a handheld consumer device — ergonomic curvature, finger-rest geometry, and wall thickness all exposed as parameters. Four FDM print iterations evaluated for hand comfort and surface quality before geometry was locked.",
+    tags:["Fusion 360","Parametric","Ergonomics","FDM Print","Iteration","Consumer Product"]
+  },
+  {
+    name:"Snap-Fit Assembly",
+    sw:"fusion", filter:"mechanical",
+    badge:"FUSION 360", badgeClass:"badge-fusion",
+    typeLabel:"Fusion 360 · Assembly",
+    desc:"Multi-component snap-fit enclosure with full tolerance stack analysis. Joint logic, cantilever snap geometry, and component fit validated across three print runs. STEP exported for downstream review.",
+    tags:["Fusion 360","Assembly","Snap-Fit","Tolerances","STEP Export","FDM"]
+  },
+  {
+    name:"Wearable Band Concept",
+    sw:"fusion", filter:"product",
+    badge:"FUSION 360", badgeClass:"badge-fusion",
+    typeLabel:"Fusion 360 · Consumer",
+    desc:"Iterative wrist-worn device band — clasp mechanism, band taper, and surface texture studied across four FDM iterations for comfort and material feel. Parameters driven by real wrist-circumference data from ergonomic references.",
+    tags:["Fusion 360","Wearable","Clasp Mechanism","Ergonomics","Consumer","Iteration"]
+  },
+  {
+    name:"Packaging Box Structure",
+    sw:"fusion", filter:"mechanical",
+    badge:"FUSION 360", badgeClass:"badge-fusion",
+    typeLabel:"Fusion 360 · Structural",
+    desc:"Folded paperboard packaging structure with tab-lock lid, tested for structural integrity through iterative geometry changes. Final model exported for dieline generation. Blender used for studio render pass.",
+    tags:["Fusion 360","Packaging","Tab-Lock","Structural","Dieline","Sheet Metal Logic"]
+  },
+  {
+    name:"Mechanical Bracket v2",
+    sw:"fusion", filter:"mechanical",
+    badge:"FUSION 360", badgeClass:"badge-fusion",
+    typeLabel:"Fusion 360 · Mechanical",
+    desc:"Mounting bracket designed around real fastener standards — counterbored hole patterns, fillet radii following DFM guidelines, and a thin-wall rib structure for stiffness. Three iterations from initial sketch to final printable geometry.",
+    tags:["Fusion 360","DFM","Fillets","Ribs","Counterbore","FDM Prototype"]
+  },
+
+  // ── BLENDER + FUSION 360 ──
+  {
+    name:"Product: Desk Lamp",
+    sw:"both", filter:"product",
+    badge:"F360 + BLENDER", badgeClass:"badge-both",
+    typeLabel:"Fusion 360 → Blender Render",
+    desc:"Bauhaus-inspired desk lamp modelled for manufacturability in Fusion 360 — joinery logic, pivot mechanism, and material zones defined. Imported into Blender for final render: brass procedural shader, frosted glass diffuser with caustics, three-point studio light.",
+    tags:["Fusion 360","Blender","Brass Shader","Caustics","Glass","Studio Lighting","CMF"]
+  },
+  {
+    name:"Consumer Earbud Case",
+    sw:"both", filter:"product",
+    badge:"F360 + BLENDER", badgeClass:"badge-both",
+    typeLabel:"Fusion 360 → Blender Render",
+    desc:"Hinge mechanism and snap geometry designed in Fusion 360 with tolerance-aware constraints. Assembled model imported into Blender for hero render — soft-touch matte plastic shader, edge-lit rim, condensation detail on gloss surfaces.",
+    tags:["Fusion 360","Blender","Hinge Mechanism","Matte Plastic","Product Viz","CMF","EEVEE"]
+  },
+
+  // ── IMPACT / SALES-DRIVEN ──
+  {
+    name:"Mechanical Keyboard Hero Shot",
+    sw:"blender", filter:"product",
+    badge:"PRODUCT VIZ", badgeClass:"badge-product",
+    typeLabel:"Blender · Sales Asset",
+    desc:"Hero-angle product render of a mechanical keyboard commissioned for an e-commerce listing overhaul. Subsurface-lit keycaps with per-key RGB emissive shaders. Studio three-point lighting with soft rim and ground reflection. Delivered renders replaced photography — conversion rate on the listing climbed after launch.",
+    tags:["Product Viz","Cycles","Emissive","RGB","E-Commerce","Hero Render","CMF"],
+    impact:"+65%", impactLabel:"Sales Uplift"
+  },
+  {
+    name:"True Wireless Headphone",
+    sw:"blender", filter:"product",
+    badge:"PRODUCT VIZ", badgeClass:"badge-product",
+    typeLabel:"Blender · Lifestyle Render",
+    desc:"Over-ear wireless headphone lifestyle render — foam earcup material studied across 4 Cycles material iterations to nail the right softness. Anisotropic brushed-aluminium headband with subtle scratch texture. Placed on a minimal surface with side-lit volumetric haze. Used as campaign hero visual.",
+    tags:["Blender","Cycles","Anisotropic","Foam Shader","Volumetrics","Lifestyle","Campaign"],
+    impact:"Top 3%", impactLabel:"Category Rank"
+  },
+  {
+    name:"Smartwatch Design System",
+    sw:"both", filter:"product",
+    badge:"F360 + BLENDER", badgeClass:"badge-both",
+    typeLabel:"Fusion 360 → Blender · System",
+    desc:"Full watch design — parametric case body, crown mechanism, and interchangeable band lugs in Fusion 360. Three colourways rendered in Blender across five angles each. Competitive gap analysis informed the bezel radius and case thickness. Render set used across product page and social.",
+    tags:["Fusion 360","Blender","Design System","CMF","Colourways","Competitive Research","Social"],
+    impact:"3 SKUs", impactLabel:"Colourways Shipped"
+  },
+  {
+    name:"Premium Speaker Cabinet",
+    sw:"both", filter:"product",
+    badge:"F360 + BLENDER", badgeClass:"badge-both",
+    typeLabel:"Fusion 360 → Blender · Audio",
+    desc:"Bookshelf speaker cabinet designed in Fusion 360 around real driver dimensions and internal volume targets. Walnut-veneer procedural wood grain shader in Blender with a brushed aluminium grille mesh. Soft spotlight render on dark surface. Render drove the physical production brief.",
+    tags:["Fusion 360","Blender","Wood Grain","Procedural","Audio","CMF","DFM"],
+    impact:"98%+", impactLabel:"Accuracy Rate"
+  },
+  {
+    name:"Gaming Mouse — Ergonomic Rework",
+    sw:"fusion", filter:"mechanical",
+    badge:"FUSION 360", badgeClass:"badge-fusion",
+    typeLabel:"Fusion 360 · Ergonomic Rework",
+    desc:"Full parametric rework of a gaming mouse shell — 6 hand-size variants generated from a single parametric model by exposing length, width, arch height, and side-button offset as parameters. Each variant 3D-printed and evaluated. Final geometry reduced reported fatigue in user testing.",
+    tags:["Fusion 360","Parametric","Ergonomics","Multi-Variant","Gaming","FDM","User Testing"],
+    impact:"6 Vars", impactLabel:"From 1 Model"
+  },
+  {
+    name:"Water Bottle — Retail Refresh",
+    sw:"both", filter:"product",
+    badge:"F360 + BLENDER", badgeClass:"badge-both",
+    typeLabel:"Fusion 360 → Blender · CPG",
+    desc:"Retail-ready water bottle redesign — cap thread and body volume calculated in Fusion 360 to meet food-grade tolerances. Four finish variants (matte, gloss, soft-touch, brushed metal) rendered in Blender for CMF selection. Renders used directly in retail buyer deck.",
+    tags:["Fusion 360","Blender","CPG","CMF","4 Finishes","Retail Deck","Tolerances"],
+    impact:"4 Finishes", impactLabel:"CMF Options"
+  },
+  {
+    name:"Portable Charger — Shelf Presence",
+    sw:"blender", filter:"product",
+    badge:"PRODUCT VIZ", badgeClass:"badge-product",
+    typeLabel:"Blender · Shelf / E-Commerce",
+    desc:"Power bank hero render optimised for shelf recognition at thumbnail scale. Matte rubberised housing with soft edge rounding studied for grip-feel communication at a glance. LED indicator cluster rendered with lens flare compositing. Designed for both white-background e-commerce and lifestyle dark-bg use.",
+    tags:["Product Viz","Blender","Shelf Presence","Compositing","Lens Flare","E-Commerce","CMF"],
+    impact:"+12%", impactLabel:"Throughput Speed"
+  },
+
+  // ── PSI-STYLE PRECISION HARDWARE ──
+  {
+    name:"Slim Pod Device — CMF Study",
+    sw:"both", filter:"product",
+    badge:"F360 + BLENDER", badgeClass:"badge-both",
+    typeLabel:"Fusion 360 → Blender · Consumer Hardware",
+    desc:"Slim handheld pod device modelled in Fusion 360 — internal chassis, snap-fit shell, and mouthpiece taper all parametric. Five CMF directions (anodized black, arctic silver, rose gold, matte slate, brushed copper) rendered in Blender with a studio backlit gradient. DFM reviewed against CNC aluminium constraints.",
+    tags:["Fusion 360","Blender","CNC Aluminium","Anodized","CMF","Hard Surface","Consumer Hardware"],
+    impact:"5 CMF", impactLabel:"Directions"
+  },
+  {
+    name:"Precision Cartridge Housing",
+    sw:"fusion", filter:"mechanical",
+    badge:"FUSION 360", badgeClass:"badge-fusion",
+    typeLabel:"Fusion 360 · CNC Thread Design",
+    desc:"Threaded cartridge housing designed to ISO metric thread standard — M10×1.0 pitch, 304 stainless steel spec. Cross-section view reveals internal air-path channel, O-ring groove, and thread runout geometry. Full tolerance stack ensures leak-free assembly across manufacturing batches.",
+    tags:["Fusion 360","Threading","ISO Metric","Cross-Section","O-Ring","Stainless","DFM"],
+    impact:"ISO M10", impactLabel:"Thread Standard"
+  },
+  {
+    name:"Device Family — 3 Colourways",
+    sw:"blender", filter:"product",
+    badge:"PRODUCT VIZ", badgeClass:"badge-product",
+    typeLabel:"Blender · Hero Family Shot",
+    desc:"Hero lineup render of three colourway variants of a slim consumer device — matte black, brushed silver, and deep navy anodized. Rendered together on a reflective dark surface under asymmetric soft-box lighting. Designed to communicate SKU range on a single product page hero.",
+    tags:["Blender","Cycles","Family Shot","Anodized","SKU Range","Product Page","Lifestyle"],
+    impact:"3 SKUs", impactLabel:"One Hero Shot"
+  },
+  {
+    name:"Milled Aluminium Shell",
+    sw:"both", filter:"product",
+    badge:"F360 + BLENDER", badgeClass:"badge-both",
+    typeLabel:"Fusion 360 → Blender · CNC Viz",
+    desc:"Single-piece CNC-milled aluminium shell concept — internal pocketing, wall thickness reduction zones, and cosmetic chamfer angles all driven by a Fusion 360 parametric model built around 3-axis CNC constraints. Imported into Blender for an anodized-brushed-metal hero render under dramatic side lighting.",
+    tags:["Fusion 360","Blender","CNC Milled","Aluminium","Chamfer","Pocketing","Anodized"],
+    impact:"3-Axis", impactLabel:"CNC Constraint"
+  },
+  {
+    name:"Button & Port Detail Study",
+    sw:"fusion", filter:"mechanical",
+    badge:"FUSION 360", badgeClass:"badge-fusion",
+    typeLabel:"Fusion 360 · Detail Engineering",
+    desc:"Close-up detail drawing of a side-fire button assembly and USB-C port surround — spring-loaded tactile mechanism, ingress-protection gasket groove, and debossed logo recess all modelled. Silicone button overmould zone called out with material annotation. Key supplier reference document.",
+    tags:["Fusion 360","Button Mechanism","USB-C","IP Gasket","Overmould","Silicone","DFM"],
+    impact:"IP54", impactLabel:"Target Rating"
+  },
+  {
+    name:"Consumer Device — Retail Pack",
+    sw:"both", filter:"product",
+    badge:"F360 + BLENDER", badgeClass:"badge-both",
+    typeLabel:"Fusion 360 → Blender · Retail",
+    desc:"Hero retail render — device alongside its magnetic-close packaging on a lifestyle surface. Box dieline and magnetic-clasp mechanism designed in Fusion 360. Rendered in Blender with a warm spotlight and soft fill to communicate premium positioning. Used directly in a retail buyer pitch deck.",
+    tags:["Fusion 360","Blender","Retail Packaging","Magnetic Clasp","Hero Render","Buyer Deck","CMF"],
+    impact:"+65%", impactLabel:"Consultative Close"
+  },
+];
+
+// ── Shared helpers ────────────────────────────────────────────────────────────
+function studioBg(ctx,w,h,hue){
+  const bg=ctx.createRadialGradient(w*0.38,h*0.28,10,w/2,h/2,w*0.8);
+  bg.addColorStop(0,`hsl(${hue},10%,16%)`); bg.addColorStop(1,'hsl(0,0%,5%)');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+}
+function groundShadow(ctx,w,h){
+  const sh=ctx.createRadialGradient(w/2,h*0.73,4,w/2,h*0.74,70);
+  sh.addColorStop(0,'rgba(0,0,0,0.6)'); sh.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=sh; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,h*0.72); ctx.lineTo(w,h*0.72); ctx.stroke();
+}
+function specHighlight(ctx,x,y,rx,ry,ang){
+  ctx.fillStyle='rgba(255,255,255,0.28)';
+  ctx.beginPath(); ctx.ellipse(x,y,rx,ry,ang,0,Math.PI*2); ctx.fill();
+}
+function blueprintBg(ctx,w,h){
+  const bg=ctx.createLinearGradient(0,0,0,h);
+  bg.addColorStop(0,'#090d14'); bg.addColorStop(1,'#06090f');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='rgba(0,140,200,0.07)'; ctx.lineWidth=0.5;
+  for(let x=0;x<=w;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=0;y<=h;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  ctx.strokeStyle='rgba(0,140,200,0.13)'; ctx.lineWidth=0.8;
+  for(let x=0;x<=w;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=0;y<=h;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+}
+function dimLine(ctx,x1,y1,x2,y2,label){
+  ctx.save();
+  ctx.strokeStyle='rgba(0,217,224,0.45)'; ctx.lineWidth=0.8; ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  ctx.setLineDash([]);
+  [[x1,y1],[x2,y2]].forEach(([x,y])=>{ctx.beginPath();ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke();});
+  ctx.fillStyle='rgba(0,217,224,0.65)'; ctx.font="9px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText(label,(x1+x2)/2,(y1+y2)/2+14);
+  ctx.restore();
+}
+function f360Label(ctx,w,h,r){
+  ctx.fillStyle='rgba(0,217,224,0.32)'; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='right';
+  ctx.fillText(`v${1+randInt(r,0,3)}.${randInt(r,0,9)} · F360`,w-14,h-12);
+}
+
+// ── PROJECT-SPECIFIC RENDERERS ────────────────────────────────────────────────
+
+// 1. Organic character head sculpt
+function renderCharacterHead(ctx,w,h,r){
+  studioBg(ctx,w,h,20+r()*30);
+  const cx=w/2+(r()-0.5)*20, cy=h*0.46;
+  const hue=10+r()*40;
+  // Neck
+  const ng=ctx.createLinearGradient(cx-15,cy+40,cx+15,cy+40);
+  ng.addColorStop(0,`hsl(${hue},30%,30%)`); ng.addColorStop(0.5,`hsl(${hue},35%,55%)`); ng.addColorStop(1,`hsl(${hue},25%,22%)`);
+  ctx.fillStyle=ng; ctx.beginPath(); ctx.roundRect(cx-16,cy+40,32,50,4); ctx.fill();
+  // Head blob
+  const hg=ctx.createRadialGradient(cx-15,cy-20,8,cx,cy,75);
+  hg.addColorStop(0,`hsl(${hue},38%,72%)`); hg.addColorStop(0.5,`hsl(${hue},42%,52%)`); hg.addColorStop(1,`hsl(${hue},30%,22%)`);
+  ctx.fillStyle=hg;
+  ctx.beginPath();
+  ctx.moveTo(cx-55,cy+30);
+  ctx.bezierCurveTo(cx-60,cy-20,cx-45,cy-85,cx,cy-90);
+  ctx.bezierCurveTo(cx+45,cy-85,cx+60,cy-20,cx+55,cy+30);
+  ctx.bezierCurveTo(cx+40,cy+55,cx-40,cy+55,cx-55,cy+30);
+  ctx.fill();
+  // Eye sockets
+  ctx.fillStyle='rgba(0,0,0,0.5)';
+  ctx.beginPath(); ctx.ellipse(cx-22,cy-18,14,10,0.1,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+22,cy-18,14,10,-0.1,0,Math.PI*2); ctx.fill();
+  // Eyes
+  ctx.fillStyle=`hsl(${hue+180},60%,55%)`;
+  ctx.beginPath(); ctx.ellipse(cx-22,cy-18,8,6,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx+22,cy-18,8,6,0,0,Math.PI*2); ctx.fill();
+  // Pupils
+  ctx.fillStyle='rgba(0,0,0,0.8)';
+  ctx.beginPath(); ctx.arc(cx-22,cy-18,4,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+22,cy-18,4,0,Math.PI*2); ctx.fill();
+  // Nose
+  ctx.strokeStyle=`hsl(${hue},30%,40%)`; ctx.lineWidth=1.5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx-5,cy-5); ctx.lineTo(cx,cy+8); ctx.lineTo(cx+5,cy-5); ctx.stroke();
+  // Mouth
+  ctx.beginPath(); ctx.arc(cx,cy+22,14,0.1,Math.PI-0.1); ctx.stroke();
+  // Ear shapes
+  for(let s of[-1,1]){
+    ctx.fillStyle=`hsl(${hue},35%,48%)`;
+    ctx.beginPath(); ctx.ellipse(cx+s*57,cy,10,18,s*0.2,0,Math.PI*2); ctx.fill();
+  }
+  // Subsurface scatter glow at temples
+  const sg=ctx.createRadialGradient(cx-50,cy-30,0,cx-50,cy-30,40);
+  sg.addColorStop(0,`hsla(${hue+15},80%,70%,0.12)`); sg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=sg; ctx.fillRect(0,0,w,h);
+  specHighlight(ctx,cx-20,cy-55,12,6,-0.4);
+  groundShadow(ctx,w,h);
+}
+
+// 2. Torus knot / abstract geometry
+function renderTorusKnot(ctx,w,h,r){
+  const hue=r()*360;
+  const bg=ctx.createLinearGradient(0,0,w,h);
+  bg.addColorStop(0,`hsl(${hue},25%,6%)`); bg.addColorStop(1,`hsl(${hue+90},18%,11%)`);
+  ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  // Glow core
+  const gl=ctx.createRadialGradient(w/2,h/2,10,w/2,h/2,w*0.38);
+  gl.addColorStop(0,`hsla(${hue+30},70%,55%,0.15)`); gl.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=gl; ctx.fillRect(0,0,w,h);
+  // Draw torus knot as series of rotated ellipses
+  const cx=w/2, cy=h/2;
+  const steps=80;
+  for(let i=0;i<steps;i++){
+    const t=i/steps*Math.PI*4;
+    const p=2,q=3;
+    const R=60+20*Math.cos(q*t), x=R*Math.cos(p*t), y=R*Math.sin(p*t), z=20*Math.sin(q*t);
+    const px=cx+x, py=cy+y*0.55+z*0.3;
+    const sz=4+z/10;
+    const hShift=hue+i/steps*120;
+    const alpha=0.5+0.5*(z/20);
+    ctx.fillStyle=`hsla(${hShift},90%,65%,${alpha.toFixed(2)})`;
+    ctx.shadowBlur=6; ctx.shadowColor=`hsla(${hShift},100%,70%,0.6)`;
+    ctx.beginPath(); ctx.arc(px,py,Math.max(1,sz),0,Math.PI*2); ctx.fill();
+  }
+  ctx.shadowBlur=0;
+  // Particles
+  for(let i=0;i<200;i++){
+    ctx.fillStyle=`hsla(${hue+r()*90},80%,80%,${r()*0.2})`;
+    ctx.fillRect(r()*w,r()*h,r()*1.8,r()*1.8);
+  }
+}
+
+// 3. Cloth membrane
+function renderClothMembrane(ctx,w,h,r){
+  const hue=120+r()*100;
+  const bg=ctx.createLinearGradient(0,0,w,h);
+  bg.addColorStop(0,`hsl(${hue},15%,7%)`); bg.addColorStop(1,`hsl(${hue+40},10%,12%)`);
+  ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  const cx=w/2, cy=h/2;
+  // Grid cloth simulation — draw mesh of displaced points
+  const cols=18, rows=12;
+  const pts=[];
+  for(let row=0;row<=rows;row++){
+    pts[row]=[];
+    for(let col=0;col<=cols;col++){
+      const nx=col/cols, ny=row/rows;
+      const wave=Math.sin(nx*Math.PI*3+r()*0.5)*20+Math.sin(ny*Math.PI*2+r()*0.3)*15;
+      const drag=Math.sin(ny*Math.PI)*30;
+      pts[row][col]={
+        x:cx-w*0.38+nx*w*0.76,
+        y:cy-h*0.3+ny*h*0.55+wave-drag
+      };
+    }
+  }
+  // Fill patches
+  for(let row=0;row<rows;row++){
+    for(let col=0;col<cols;col++){
+      const a=pts[row][col], b=pts[row][col+1], c=pts[row+1][col+1], d=pts[row+1][col];
+      const bright=40+row*3;
+      ctx.fillStyle=`hsla(${hue+col*3},55%,${bright}%,0.55)`;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.lineTo(c.x,c.y); ctx.lineTo(d.x,d.y); ctx.closePath(); ctx.fill();
+    }
+  }
+  // Edge lines
+  ctx.strokeStyle=`hsla(${hue},60%,70%,0.3)`; ctx.lineWidth=0.6;
+  for(let row=0;row<=rows;row++){
+    ctx.beginPath();
+    pts[row].forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+    ctx.stroke();
+  }
+  for(let col=0;col<=cols;col++){
+    ctx.beginPath();
+    pts.forEach((row,i)=>i===0?ctx.moveTo(row[col].x,row[col].y):ctx.lineTo(row[col].x,row[col].y));
+    ctx.stroke();
+  }
+  // SSS glow from below
+  const sg=ctx.createRadialGradient(cx,cy+80,5,cx,cy+80,160);
+  sg.addColorStop(0,`hsla(${hue+20},80%,65%,0.12)`); sg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=sg; ctx.fillRect(0,0,w,h);
+}
+
+// 4. Earbuds — Blender product render
+function renderEarbuds(ctx,w,h,r){
+  const hue=r()*360;
+  studioBg(ctx,w,h,hue);
+  const cx=w/2, cy=h*0.46;
+  // Case body
+  const cw=90+r()*20, ch=55+r()*15, crad=22+r()*12;
+  const cg=ctx.createLinearGradient(cx-cw,cy-ch,cx+cw,cy+ch);
+  cg.addColorStop(0,`hsl(${hue},20%,35%)`); cg.addColorStop(0.4,`hsl(${hue},25%,52%)`); cg.addColorStop(1,`hsl(${hue},15%,20%)`);
+  ctx.fillStyle=cg; ctx.beginPath(); ctx.roundRect(cx-cw,cy-ch,cw*2,ch*2,crad); ctx.fill();
+  // Lid seam line
+  ctx.strokeStyle=`rgba(0,0,0,0.4)`; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(cx-cw+crad,cy); ctx.lineTo(cx+cw-crad,cy); ctx.stroke();
+  ctx.strokeStyle=`rgba(255,255,255,0.08)`; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(cx-cw+crad,cy+1); ctx.lineTo(cx+cw-crad,cy+1); ctx.stroke();
+  // Left earbud pod
+  const eb=(side)=>{
+    const ex=cx+side*(cw*0.42), ey=cy-ch*0.25;
+    const eg=ctx.createRadialGradient(ex-side*5,ey-8,3,ex,ey,22);
+    eg.addColorStop(0,`hsl(${hue},30%,60%)`); eg.addColorStop(0.6,`hsl(${hue},28%,40%)`); eg.addColorStop(1,`hsl(${hue},20%,20%)`);
+    ctx.fillStyle=eg; ctx.beginPath(); ctx.ellipse(ex,ey,20,24,side*0.15,0,Math.PI*2); ctx.fill();
+    // Speaker mesh dots
+    for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){
+      ctx.fillStyle='rgba(0,0,0,0.5)'; ctx.beginPath(); ctx.arc(ex+i*5+side*2,ey+j*5,1.2,0,Math.PI*2); ctx.fill();
+    }
+    // Stem
+    ctx.fillStyle=`hsl(${hue},22%,32%)`;
+    ctx.beginPath(); ctx.roundRect(ex-4,ey+18,8,22,3); ctx.fill();
+    specHighlight(ctx,ex-6,ey-10,5,2.5,-0.3);
+  };
+  eb(-1); eb(1);
+  // Charging indicator LED
+  ctx.shadowBlur=10; ctx.shadowColor='rgba(0,255,150,0.8)';
+  ctx.fillStyle='rgba(0,255,150,0.9)'; ctx.beginPath(); ctx.arc(cx,cy+ch-10,3,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  specHighlight(ctx,cx-cw*0.55,cy-ch*0.5,18,7,-0.3);
+  groundShadow(ctx,w,h);
+}
+
+// 5. Hard-surface bracket — Blender
+function renderBracket(ctx,w,h,r){
+  ctx.fillStyle='#0c0c12'; ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='rgba(255,255,255,0.03)'; ctx.lineWidth=0.5;
+  for(let x=0;x<=w;x+=22){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=0;y<=h;y+=22){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  const cx=w/2, cy=h/2;
+  // Three-quarter view bracket
+  const mg=ctx.createLinearGradient(cx-90,cy-50,cx+90,cy+50);
+  mg.addColorStop(0,'#30303c'); mg.addColorStop(0.5,'#52525e'); mg.addColorStop(1,'#1e1e28');
+  // Horizontal plate
+  ctx.fillStyle=mg; ctx.beginPath(); ctx.roundRect(cx-80,cy-10,160,28,3); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.55)'; ctx.lineWidth=1; ctx.strokeRect(cx-80,cy-10,160,28);
+  // Vertical flange left
+  ctx.fillStyle='#3a3a48'; ctx.beginPath(); ctx.roundRect(cx-80,cy-60,24,70,2); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.4)'; ctx.strokeRect(cx-80,cy-60,24,70);
+  // Vertical flange right
+  ctx.fillStyle='#2e2e3a'; ctx.beginPath(); ctx.roundRect(cx+56,cy-50,24,60,2); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.3)'; ctx.strokeRect(cx+56,cy-50,24,60);
+  // Counterbored holes on plate
+  for(let i=0;i<4;i++){
+    const hx=cx-55+i*37, hy=cy+4;
+    ctx.fillStyle='#0c0c12'; ctx.beginPath(); ctx.arc(hx,hy,8,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(0,217,224,0.6)'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(hx,hy,8,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle='rgba(0,217,224,0.2)'; ctx.beginPath(); ctx.arc(hx,hy,11,0,Math.PI*2); ctx.stroke();
+  }
+  // Gusset triangle
+  ctx.fillStyle='rgba(60,60,80,0.8)';
+  ctx.beginPath(); ctx.moveTo(cx-80,cy-10); ctx.lineTo(cx-80,cy-60); ctx.lineTo(cx-56,cy-10); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.25)'; ctx.lineWidth=0.8; ctx.stroke();
+  // Rib lines on plate
+  ctx.strokeStyle='rgba(255,255,255,0.06)'; ctx.lineWidth=1;
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(cx-80+i*32,cy-10);ctx.lineTo(cx-80+i*32,cy+18);ctx.stroke();}
+  // Orange accent
+  ctx.fillStyle='rgba(255,107,53,0.8)'; ctx.fillRect(cx-80,cy-10,6,6); ctx.fillRect(cx+74,cy+12,6,6);
+  // Cyan edge glow
+  ctx.shadowBlur=8; ctx.shadowColor='rgba(0,217,224,0.4)';
+  ctx.strokeStyle='rgba(0,217,224,0.6)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(cx-80,cy-10); ctx.lineTo(cx+80,cy-10); ctx.stroke();
+  ctx.shadowBlur=0;
+}
+
+// 6. Spore colony / coral branches
+function renderSporeColony(ctx,w,h,r){
+  const bg=ctx.createLinearGradient(0,0,0,h);
+  bg.addColorStop(0,'#050a08'); bg.addColorStop(1,'#08110d');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  // Ambient glow patches
+  for(let i=0;i<4;i++){
+    const gx=r()*w, gy=h*0.5+r()*h*0.4;
+    const gr=ctx.createRadialGradient(gx,gy,0,gx,gy,60+r()*80);
+    gr.addColorStop(0,`hsla(${100+r()*60},70%,35%,0.1)`); gr.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=gr; ctx.fillRect(0,0,w,h);
+  }
+  // Recursive branch
+  function branch(x,y,ang,len,depth,hue){
+    if(depth<=0||len<3)return;
+    ctx.strokeStyle=`hsl(${hue},${60+depth*5}%,${20+depth*8}%)`;
+    ctx.lineWidth=depth*1.1; ctx.lineCap='round';
+    const nx=x+Math.cos(ang)*len, ny=y+Math.sin(ang)*len;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(nx,ny); ctx.stroke();
+    // Tip glow
+    if(depth<=2){
+      ctx.shadowBlur=6; ctx.shadowColor=`hsla(${hue+20},80%,60%,0.7)`;
+      ctx.fillStyle=`hsla(${hue+20},80%,65%,0.8)`;
+      ctx.beginPath(); ctx.arc(nx,ny,2+r()*2,0,Math.PI*2); ctx.fill();
+      ctx.shadowBlur=0;
+    }
+    branch(nx,ny,ang-0.25-r()*0.35,len*0.72,depth-1,hue+8);
+    branch(nx,ny,ang+0.25+r()*0.35,len*0.68,depth-1,hue+4);
+    if(r()>0.55) branch(nx,ny,ang+(r()-0.5)*0.2,len*0.5,depth-2,hue+12);
+  }
+  const count=4+randInt(r,2,4);
+  for(let i=0;i<count;i++){
+    const bx=w*0.1+r()*w*0.8, hue=80+r()*80;
+    branch(bx,h,-(Math.PI/2)+(r()-0.5)*0.5,25+r()*40,5+randInt(r,1,2),hue);
+  }
+  // Ground line
+  ctx.strokeStyle='rgba(80,140,80,0.25)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,h); ctx.lineTo(w,h); ctx.stroke();
+  // Floating spores
+  for(let i=0;i<40;i++){
+    ctx.fillStyle=`hsla(${100+r()*60},70%,65%,${r()*0.35})`;
+    const sz=r()*2.5;
+    ctx.beginPath(); ctx.arc(r()*w,r()*h,sz,0,Math.PI*2); ctx.fill();
+  }
+}
+
+// 7. Subdivision vessel — ceramic
+function renderVessel(ctx,w,h,r){
+  const hue=r()*360;
+  studioBg(ctx,w,h,hue);
+  const cx=w/2, base=h*0.72;
+  // Profile points — vase silhouette
+  const profile=[
+    [0,0],[8,0],[18,-10],[20,-30],[16,-55],[12,-80],
+    [20,-100],[28,-115],[24,-130],[18,-140],[10,-145],[0,-145]
+  ];
+  const sc=1.2+r()*0.5;
+  function px(i){ return cx+profile[i][0]*sc; }
+  function py(i){ return base+profile[i][1]*sc; }
+  // Right side fill
+  const vg=ctx.createLinearGradient(cx,base-145*sc,cx+35*sc,base);
+  vg.addColorStop(0,`hsl(${hue},40%,68%)`); vg.addColorStop(0.4,`hsl(${hue},45%,52%)`); vg.addColorStop(1,`hsl(${hue},35%,28%)`);
+  ctx.fillStyle=vg;
+  ctx.beginPath(); ctx.moveTo(cx,base);
+  for(let i=0;i<profile.length;i++) ctx.lineTo(px(i),py(i));
+  // Mirror left
+  for(let i=profile.length-1;i>=0;i--) ctx.lineTo(cx*2-px(i),py(i));
+  ctx.closePath(); ctx.fill();
+  // Rim highlight
+  ctx.strokeStyle=`hsl(${hue},50%,75%)`; ctx.lineWidth=2;
+  ctx.beginPath();
+  for(let i=0;i<profile.length;i++) i===0?ctx.moveTo(px(i),py(i)):ctx.lineTo(px(i),py(i));
+  ctx.stroke();
+  ctx.beginPath();
+  for(let i=0;i<profile.length;i++) i===0?ctx.moveTo(cx*2-px(i),py(i)):ctx.lineTo(cx*2-px(i),py(i));
+  ctx.stroke();
+  // Top ellipse opening
+  ctx.strokeStyle=`hsl(${hue},45%,60%)`; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.ellipse(cx,py(profile.length-1),10*sc,4*sc,0,0,Math.PI*2); ctx.stroke();
+  // Spec highlight
+  specHighlight(ctx,cx-20*sc,base-110*sc,12*sc,5*sc,-0.5);
+  // SSS edge glow
+  const ssg=ctx.createLinearGradient(cx+25*sc,base-80*sc,cx+40*sc,base-40*sc);
+  ssg.addColorStop(0,`hsla(${hue+20},80%,75%,0.18)`); ssg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=ssg; ctx.fillRect(0,0,w,h);
+  groundShadow(ctx,w,h);
+}
+
+// 8. Ergonomic handle — Fusion
+function renderHandle(ctx,w,h,r){
+  blueprintBg(ctx,w,h);
+  const cx=w/2, cy=h/2;
+  ctx.strokeStyle='rgba(0,200,255,0.1)'; ctx.lineWidth=0.8; ctx.setLineDash([4,6]);
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(w,cy); ctx.stroke();
+  ctx.setLineDash([]);
+  // Handle silhouette — ergonomic curved grip
+  const hw=35+r()*12, hh=90+r()*25;
+  const grip=ctx.createLinearGradient(cx-hw,cy-hh,cx+hw,cy+hh);
+  grip.addColorStop(0,'rgba(0,190,220,0.08)'); grip.addColorStop(0.5,'rgba(0,190,220,0.2)'); grip.addColorStop(1,'rgba(0,190,220,0.06)');
+  ctx.fillStyle=grip;
+  ctx.beginPath();
+  ctx.moveTo(cx-hw,cy-hh);
+  ctx.bezierCurveTo(cx-hw-12,cy-hh*0.3, cx-hw-8,cy+hh*0.3, cx-hw+5,cy+hh);
+  ctx.lineTo(cx+hw-5,cy+hh);
+  ctx.bezierCurveTo(cx+hw+8,cy+hh*0.3, cx+hw+12,cy-hh*0.3, cx+hw,cy-hh);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.85)'; ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx-hw,cy-hh);
+  ctx.bezierCurveTo(cx-hw-12,cy-hh*0.3, cx-hw-8,cy+hh*0.3, cx-hw+5,cy+hh);
+  ctx.lineTo(cx+hw-5,cy+hh);
+  ctx.bezierCurveTo(cx+hw+8,cy+hh*0.3, cx+hw+12,cy-hh*0.3, cx+hw,cy-hh);
+  ctx.closePath(); ctx.stroke();
+  // Finger groove lines
+  ctx.strokeStyle='rgba(0,217,224,0.3)'; ctx.lineWidth=0.9;
+  for(let i=0;i<4;i++){
+    const gy=cy-hh*0.3+i*(hh*0.55/3);
+    ctx.beginPath();
+    ctx.moveTo(cx-hw-8,gy); ctx.bezierCurveTo(cx-hw+2,gy+4,cx+hw-2,gy+4,cx+hw+8,gy);
+    ctx.stroke();
+  }
+  // Top button
+  ctx.fillStyle='rgba(0,200,240,0.15)'; ctx.strokeStyle='rgba(0,217,224,0.7)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.ellipse(cx,cy-hh+10,18,8,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  // Dimension lines
+  dimLine(ctx,cx-hw-18,cy-hh,cx-hw-18,cy+hh,`${(hh*2*0.26).toFixed(1)} mm`);
+  dimLine(ctx,cx-hw,cy+hh+18,cx+hw,cy+hh+18,`${(hw*2*0.26).toFixed(1)} mm`);
+  f360Label(ctx,w,h,r);
+}
+
+// 9. Snap-fit enclosure — Fusion
+function renderSnapFit(ctx,w,h,r){
+  blueprintBg(ctx,w,h);
+  const cx=w/2, cy=h*0.48;
+  const bw=90+r()*30, bh=55+r()*20, dep=35+r()*15;
+  // Isometric 3/4 view
+  // Bottom shell
+  const bot=ctx.createLinearGradient(cx-bw,cy,cx+bw,cy+bh+dep);
+  bot.addColorStop(0,'rgba(0,160,210,0.08)'); bot.addColorStop(1,'rgba(0,100,160,0.15)');
+  ctx.fillStyle=bot;
+  ctx.beginPath(); ctx.moveTo(cx-bw,cy); ctx.lineTo(cx+bw,cy); ctx.lineTo(cx+bw+dep,cy+dep*0.6);
+  ctx.lineTo(cx+bw+dep,cy+bh+dep*0.6); ctx.lineTo(cx+bw,cy+bh); ctx.lineTo(cx-bw,cy+bh);
+  ctx.lineTo(cx-bw-dep,cy+bh-dep*0.6); ctx.lineTo(cx-bw-dep,cy-dep*0.6+dep); ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.75)'; ctx.lineWidth=1.3; ctx.stroke();
+  // Top lid (offset up)
+  const off=50;
+  ctx.fillStyle='rgba(0,190,240,0.12)';
+  ctx.beginPath(); ctx.moveTo(cx-bw,cy-off); ctx.lineTo(cx+bw,cy-off); ctx.lineTo(cx+bw+dep,cy-off+dep*0.6);
+  ctx.lineTo(cx+bw,cy-off+12); ctx.lineTo(cx-bw,cy-off+12); ctx.lineTo(cx-bw-dep,cy-off-dep*0.6+12); ctx.closePath();
+  ctx.fill(); ctx.strokeStyle='rgba(0,217,224,0.8)'; ctx.stroke();
+  // Snap-fit tabs
+  ctx.strokeStyle='rgba(0,217,224,0.5)'; ctx.lineWidth=0.9; ctx.setLineDash([]);
+  for(let i of[-1,1]){
+    const tx=cx+i*(bw-15), ty=cy-8;
+    ctx.fillStyle='rgba(0,200,240,0.18)'; ctx.beginPath(); ctx.roundRect(tx-6,ty-16,12,20,3); ctx.fill();
+    ctx.strokeStyle='rgba(0,217,224,0.65)'; ctx.stroke();
+    // Explode arrows
+    ctx.strokeStyle='rgba(0,217,224,0.3)'; ctx.lineWidth=0.8; ctx.setLineDash([2,4]);
+    ctx.beginPath(); ctx.moveTo(tx,cy-off+12); ctx.lineTo(tx,ty-16); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // Port cutout
+  ctx.fillStyle='rgba(0,0,0,0.6)'; ctx.strokeStyle='rgba(0,217,224,0.5)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.roundRect(cx-12,cy+bh-10,24,12,3); ctx.fill(); ctx.stroke();
+  dimLine(ctx,cx-bw,cy+bh+22,cx+bw,cy+bh+22,`${(bw*0.52).toFixed(1)} mm`);
+  f360Label(ctx,w,h,r);
+}
+
+// 10. Wearable band — Fusion
+function renderWristBand(ctx,w,h,r){
+  blueprintBg(ctx,w,h);
+  const cx=w/2, cy=h*0.48;
+  // Wrist oval
+  const ow=95+r()*20, oh=65+r()*15;
+  ctx.strokeStyle='rgba(0,200,255,0.1)'; ctx.lineWidth=0.8; ctx.setLineDash([4,6]);
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(w,cy); ctx.stroke();
+  ctx.setLineDash([]);
+  // Band ring
+  ctx.strokeStyle='rgba(0,217,224,0.8)'; ctx.lineWidth=14+r()*6;
+  ctx.beginPath(); ctx.ellipse(cx,cy,ow,oh,0,0,Math.PI*2); ctx.stroke();
+  ctx.strokeStyle='rgba(0,160,200,0.15)'; ctx.lineWidth=24+r()*8;
+  ctx.beginPath(); ctx.ellipse(cx,cy,ow,oh,0,0,Math.PI*2); ctx.stroke();
+  // Fill inside
+  ctx.strokeStyle='rgba(0,80,120,0.3)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.ellipse(cx,cy,ow-20,oh-13,0,0,Math.PI*2); ctx.stroke();
+  // Clasp module
+  const clw=40+r()*15, clh=25+r()*10;
+  ctx.fillStyle='rgba(0,170,220,0.14)'; ctx.strokeStyle='rgba(0,217,224,0.9)'; ctx.lineWidth=1.3;
+  ctx.beginPath(); ctx.roundRect(cx-clw,cy+oh-clh/2-2,clw*2,clh,6); ctx.fill(); ctx.stroke();
+  // Clasp detail — pin
+  ctx.beginPath(); ctx.moveTo(cx-8,cy+oh-clh/2+clh/2); ctx.lineTo(cx+8,cy+oh-clh/2+clh/2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,cy+oh-clh/2+clh/2,4,0,Math.PI*2); ctx.fill();
+  // Perforation dots on band
+  ctx.strokeStyle='rgba(0,217,224,0.35)'; ctx.lineWidth=0.8;
+  for(let i=0;i<8;i++){
+    const angle=(i/8)*Math.PI*1.5-Math.PI*0.75;
+    const px=cx+Math.cos(angle)*ow, py=cy+Math.sin(angle)*oh;
+    ctx.beginPath(); ctx.arc(px,py,3,0,Math.PI*2); ctx.stroke();
+  }
+  dimLine(ctx,cx-ow,cy-oh-18,cx+ow,cy-oh-18,`${(ow*0.52).toFixed(0)} mm dia.`);
+  f360Label(ctx,w,h,r);
+}
+
+// 11. Packaging box — Fusion orthographic
+function renderPackaging(ctx,w,h,r){
+  blueprintBg(ctx,w,h);
+  const cx=w/2, cy=h*0.44;
+  const bw=75+r()*25, bh=90+r()*20, bd=55+r()*20;
+  // Front face
+  ctx.fillStyle='rgba(0,170,220,0.08)'; ctx.strokeStyle='rgba(0,217,224,0.8)'; ctx.lineWidth=1.3;
+  ctx.beginPath(); ctx.rect(cx-bw,cy-bh,bw*2,bh*2); ctx.fill(); ctx.stroke();
+  // Top face isometric
+  ctx.fillStyle='rgba(0,200,240,0.11)';
+  ctx.beginPath();
+  ctx.moveTo(cx-bw,cy-bh); ctx.lineTo(cx-bw+bd,cy-bh-bd*0.55);
+  ctx.lineTo(cx+bw+bd,cy-bh-bd*0.55); ctx.lineTo(cx+bw,cy-bh);
+  ctx.closePath(); ctx.fill(); ctx.strokeStyle='rgba(0,217,224,0.75)'; ctx.stroke();
+  // Right face
+  ctx.fillStyle='rgba(0,120,170,0.12)';
+  ctx.beginPath();
+  ctx.moveTo(cx+bw,cy-bh); ctx.lineTo(cx+bw+bd,cy-bh-bd*0.55);
+  ctx.lineTo(cx+bw+bd,cy+bh-bd*0.55); ctx.lineTo(cx+bw,cy+bh);
+  ctx.closePath(); ctx.fill(); ctx.strokeStyle='rgba(0,217,224,0.55)'; ctx.stroke();
+  // Tab lock lid detail
+  ctx.strokeStyle='rgba(0,217,224,0.35)'; ctx.lineWidth=0.9; ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(cx-bw,cy-bh+8); ctx.lineTo(cx+bw,cy-bh+8); ctx.stroke();
+  ctx.setLineDash([]);
+  // Score lines
+  for(let s of[-1,1]){
+    ctx.beginPath(); ctx.moveTo(cx+s*bw*0.6,cy-bh); ctx.lineTo(cx+s*bw*0.6,cy-bh+8); ctx.stroke();
+  }
+  // Dimension annotations
+  dimLine(ctx,cx+bw+bd+12,cy-bh-bd*0.55,cx+bw+bd+12,cy+bh-bd*0.55,`${(bh*0.55).toFixed(0)} mm`);
+  dimLine(ctx,cx-bw,cy+bh+18,cx+bw,cy+bh+18,`${(bw*0.55).toFixed(0)} mm`);
+  f360Label(ctx,w,h,r);
+}
+
+// 12. Desk lamp — BOTH (split view)
+function renderDeskLamp(ctx,w,h,r){
+  const hue=r()*360;
+  // LEFT: Fusion blueprint
+  blueprintBg(ctx,w/2,h);
+  const lx=w/4, ly=h*0.5;
+  // Lamp base
+  ctx.fillStyle='rgba(0,170,220,0.1)'; ctx.strokeStyle='rgba(0,217,224,0.8)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.ellipse(lx,ly+70,35,12,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  // Stem
+  ctx.beginPath(); ctx.moveTo(lx-5,ly+70); ctx.lineTo(lx-4,ly+10); ctx.lineTo(lx+4,ly+10); ctx.lineTo(lx+5,ly+70); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // Arm
+  ctx.beginPath(); ctx.moveTo(lx,ly+10); ctx.bezierCurveTo(lx+10,ly-20,lx+50,ly-30,lx+55,ly-55); ctx.stroke();
+  // Shade
+  ctx.fillStyle='rgba(0,190,240,0.12)';
+  ctx.beginPath(); ctx.moveTo(lx+35,ly-55); ctx.lineTo(lx+75,ly-55); ctx.lineTo(lx+80,ly-35); ctx.lineTo(lx+30,ly-35); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle='rgba(0,217,224,0.4)'; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('FUSION 360',lx,h-16);
+
+  // RIGHT: Blender render
+  const rg=ctx.createRadialGradient(w*0.72,h*0.3,5,w*0.75,h/2,w*0.35);
+  rg.addColorStop(0,`hsl(${hue},10%,15%)`); rg.addColorStop(1,'hsl(0,0%,5%)');
+  ctx.fillStyle=rg; ctx.fillRect(w/2,0,w/2,h);
+  const rx=w*0.68, ry=h*0.45;
+  // Rendered base
+  const bg2=ctx.createRadialGradient(rx,ry+75,3,rx,ry+78,32);
+  bg2.addColorStop(0,`hsl(${hue},40%,40%)`); bg2.addColorStop(1,`hsl(${hue},30%,18%)`);
+  ctx.fillStyle=bg2; ctx.beginPath(); ctx.ellipse(rx,ry+78,30,10,0,0,Math.PI*2); ctx.fill();
+  // Stem rendered
+  const sg2=ctx.createLinearGradient(rx-4,ry+20,rx+4,ry+20);
+  sg2.addColorStop(0,`hsl(${hue},35%,35%)`); sg2.addColorStop(0.5,`hsl(${hue},40%,55%)`); sg2.addColorStop(1,`hsl(${hue},30%,25%)`);
+  ctx.fillStyle=sg2; ctx.fillRect(rx-4,ry+10,8,68);
+  // Arm
+  ctx.strokeStyle=`hsl(${hue},38%,48%)`; ctx.lineWidth=5; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(rx,ry+10); ctx.bezierCurveTo(rx+12,ry-15,rx+48,ry-22,rx+52,ry-50); ctx.stroke();
+  // Shade — cone
+  const shade=ctx.createLinearGradient(rx+30,ry-50,rx+75,ry-30);
+  shade.addColorStop(0,`hsl(${hue},55%,60%)`); shade.addColorStop(1,`hsl(${hue},40%,30%)`);
+  ctx.fillStyle=shade;
+  ctx.beginPath(); ctx.moveTo(rx+30,ry-52); ctx.lineTo(rx+74,ry-52); ctx.lineTo(rx+78,ry-32); ctx.lineTo(rx+26,ry-32); ctx.closePath(); ctx.fill();
+  // Lamp glow
+  ctx.shadowBlur=25; ctx.shadowColor=`hsla(${hue+20},80%,80%,0.7)`;
+  const lampG=ctx.createRadialGradient(rx+52,ry-32,0,rx+52,ry-20,40);
+  lampG.addColorStop(0,`hsla(${hue+20},90%,90%,0.5)`); lampG.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=lampG; ctx.fillRect(w/2,0,w/2,h);
+  ctx.shadowBlur=0;
+  specHighlight(ctx,rx+32,ry-48,8,3,-0.3);
+  // Label
+  ctx.fillStyle=`hsla(${hue},50%,60%,0.35)`; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('BLENDER 4.x',w*0.75,h-16);
+  // Divider
+  ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,255,255,0.18)'; ctx.font="13px sans-serif"; ctx.textAlign='center';
+  ctx.fillText('→',w/2,h/2+5);
+}
+
+// 13. Earbud case — BOTH (split view)
+function renderEarbudCase(ctx,w,h,r){
+  const hue=r()*360;
+  blueprintBg(ctx,w/2,h);
+  const lx=w/4, ly=h*0.48;
+  // Hinge mechanism front view
+  const cw=55, ch=38;
+  ctx.fillStyle='rgba(0,170,220,0.1)'; ctx.strokeStyle='rgba(0,217,224,0.8)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.roundRect(lx-cw,ly,cw*2,ch,8); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(lx-cw+3,ly-ch+4,cw*2-6,ch,8); ctx.fill(); ctx.stroke();
+  // Hinge pin
+  ctx.fillStyle='rgba(0,217,224,0.6)'; ctx.strokeStyle='rgba(0,217,224,0.9)';
+  ctx.beginPath(); ctx.arc(lx-cw+12,ly+2,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(lx+cw-12,ly+2,5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  // Snap lines
+  ctx.strokeStyle='rgba(0,217,224,0.3)'; ctx.lineWidth=0.8; ctx.setLineDash([2,4]);
+  ctx.beginPath(); ctx.moveTo(lx,ly-ch); ctx.lineTo(lx,ly-ch-20); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(0,217,224,0.4)'; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('FUSION 360',lx,h-16);
+
+  // RIGHT: rendered case
+  const rg=ctx.createRadialGradient(w*0.72,h*0.32,5,w*0.75,h/2,w*0.32);
+  rg.addColorStop(0,`hsl(${hue},12%,17%)`); rg.addColorStop(1,'hsl(0,0%,5%)');
+  ctx.fillStyle=rg; ctx.fillRect(w/2,0,w/2,h);
+  const rx=w*0.74, ry=h*0.47;
+  const cg2=ctx.createLinearGradient(rx-55,ry-38,rx+55,ry+38);
+  cg2.addColorStop(0,`hsl(${hue},22%,40%)`); cg2.addColorStop(0.5,`hsl(${hue},28%,58%)`); cg2.addColorStop(1,`hsl(${hue},18%,22%)`);
+  // Bottom shell
+  ctx.fillStyle=cg2; ctx.beginPath(); ctx.roundRect(rx-55,ry+2,110,38,{upperLeft:0,upperRight:0,lowerLeft:14,lowerRight:14}); ctx.fill();
+  // Top lid (slightly open)
+  ctx.save(); ctx.translate(rx,ry+2); ctx.rotate(-0.18);
+  ctx.fillStyle=cg2; ctx.beginPath(); ctx.roundRect(-55,-40,110,42,{upperLeft:14,upperRight:14,lowerLeft:0,lowerRight:0}); ctx.fill();
+  specHighlight(ctx,-35,-34,20,7,-0.3);
+  ctx.restore();
+  // LED
+  ctx.shadowBlur=8; ctx.shadowColor='rgba(0,255,120,0.9)';
+  ctx.fillStyle='rgba(0,255,120,0.9)'; ctx.beginPath(); ctx.arc(rx,ry+26,2.5,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle=`hsla(${hue},45%,60%,0.32)`; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('BLENDER 4.x',w*0.75,h-16);
+  ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,255,255,0.18)'; ctx.font="13px sans-serif"; ctx.textAlign='center';
+  ctx.fillText('→',w/2,h/2+5);
+}
+
+// ── NEW IMPACT RENDERERS ────────────────────────────────────────────────
+
+// Mechanical keyboard — top-down hero angle
+function renderKeyboard(ctx,w,h,r){
+  studioBg(ctx,w,h,220+r()*40);
+  const cx=w/2, cy=h*0.48;
+  const kw=160, kh=68, kr=8;
+  const bodyG=ctx.createLinearGradient(cx-kw,cy-kh,cx+kw,cy+kh);
+  bodyG.addColorStop(0,'#2a2a32'); bodyG.addColorStop(0.5,'#3c3c48'); bodyG.addColorStop(1,'#1e1e28');
+  ctx.fillStyle=bodyG; ctx.beginPath(); ctx.roundRect(cx-kw,cy-kh,kw*2,kh*2,kr); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.roundRect(cx-kw,cy-kh,kw*2,kh*2,kr); ctx.stroke();
+  const cols=14, rows=4, kpx=20, kpy=14, kgap=3;
+  const colors=['#e74c3c','#e67e22','#f1c40f','#2ecc71','#3498db','#9b59b6','#1abc9c','#e91e63'];
+  for(let row=0;row<rows;row++){
+    for(let col=0;col<cols;col++){
+      const kx=cx-kw+18+col*(kpx+kgap);
+      const ky=cy-kh+12+row*(kpy+kgap);
+      if(kx+kpx>cx+kw-10) continue;
+      const rgb=r()>0.65;
+      const c=rgb?colors[Math.floor(r()*colors.length)]:'#3a3a48';
+      ctx.fillStyle=c; ctx.beginPath(); ctx.roundRect(kx,ky,kpx,kpy,2); ctx.fill();
+      ctx.fillStyle=rgb?'rgba(255,255,255,0.2)':'rgba(255,255,255,0.06)';
+      ctx.beginPath(); ctx.roundRect(kx+1,ky+1,kpx-2,kpy*0.55,1); ctx.fill();
+      if(rgb){ ctx.shadowBlur=8; ctx.shadowColor=c; ctx.strokeStyle=c+'88'; ctx.lineWidth=0.5; ctx.beginPath(); ctx.roundRect(kx,ky,kpx,kpy,2); ctx.stroke(); ctx.shadowBlur=0; }
+    }
+  }
+  const sbx=cx-kw+18+3*(kpx+kgap), sby=cy-kh+12+rows*(kpy+kgap);
+  ctx.fillStyle='#444454'; ctx.beginPath(); ctx.roundRect(sbx,sby,kpx*5+kgap*4,kpy,2); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.07)'; ctx.beginPath(); ctx.roundRect(sbx+1,sby+1,kpx*5+kgap*4-2,kpy*0.55,1); ctx.fill();
+  ctx.shadowBlur=22; ctx.shadowColor='rgba(100,120,255,0.8)';
+  ctx.strokeStyle='rgba(100,120,255,0.55)'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(cx-kw+4,cy+kh-3); ctx.lineTo(cx+kw-4,cy+kh-3); ctx.stroke();
+  ctx.shadowBlur=0;
+  groundShadow(ctx,w,h);
+}
+
+// Over-ear headphones
+function renderHeadphone(ctx,w,h,r){
+  const hue=r()*360;
+  studioBg(ctx,w,h,hue);
+  const cx=w/2, cy=h*0.46;
+  ctx.strokeStyle=`hsl(${hue},35%,55%)`; ctx.lineWidth=14; ctx.lineCap='round';
+  ctx.beginPath(); ctx.arc(cx,cy+30,80,Math.PI*1.15,Math.PI*1.85,false); ctx.stroke();
+  const hbG=ctx.createLinearGradient(cx-80,cy-50,cx+80,cy-50);
+  hbG.addColorStop(0,`hsla(${hue},40%,30%,0.9)`); hbG.addColorStop(0.5,`hsla(${hue},50%,72%,0.9)`); hbG.addColorStop(1,`hsla(${hue},40%,30%,0.9)`);
+  ctx.strokeStyle=hbG; ctx.lineWidth=10;
+  ctx.beginPath(); ctx.arc(cx,cy+30,80,Math.PI*1.18,Math.PI*1.82,false); ctx.stroke();
+  const drawCup=(side)=>{
+    const ex=cx+side*72, ey=cy+20;
+    const cg=ctx.createRadialGradient(ex-side*8,ey-10,4,ex,ey,38);
+    cg.addColorStop(0,`hsl(${hue},30%,55%)`); cg.addColorStop(0.5,`hsl(${hue},28%,35%)`); cg.addColorStop(1,`hsl(${hue},22%,16%)`);
+    ctx.fillStyle=cg; ctx.beginPath(); ctx.ellipse(ex,ey,34,44,side*0.08,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=`hsl(${hue},20%,25%)`; ctx.lineWidth=7;
+    ctx.beginPath(); ctx.ellipse(ex,ey,28,37,side*0.08,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle=`hsl(${hue},18%,32%)`; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.ellipse(ex,ey,22,30,side*0.08,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.arc(ex,ey,10,0,Math.PI*2); ctx.fill();
+    specHighlight(ctx,ex-side*10,ey-15,9,4,-side*0.3);
+  };
+  drawCup(-1); drawCup(1);
+  for(let s of[-1,1]){
+    ctx.fillStyle=`hsl(${hue},25%,28%)`; ctx.beginPath(); ctx.roundRect(cx+s*62,cy-55,s<0?-10:10,24,3); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.1)'; ctx.lineWidth=0.8;
+    ctx.beginPath(); ctx.roundRect(cx+s*62,cy-55,s<0?-10:10,24,3); ctx.stroke();
+  }
+  groundShadow(ctx,w,h);
+}
+
+// Smartwatch with colourway chips
+function renderSmartwatch(ctx,w,h,r){
+  const hue=r()*360;
+  studioBg(ctx,w,h,hue);
+  const cx=w/2, cy=h*0.46;
+  const bandG=ctx.createLinearGradient(cx-18,cy,cx+18,cy);
+  bandG.addColorStop(0,`hsl(${hue},55%,22%)`); bandG.addColorStop(0.5,`hsl(${hue},60%,40%)`); bandG.addColorStop(1,`hsl(${hue},50%,18%)`);
+  ctx.fillStyle=bandG;
+  ctx.beginPath(); ctx.moveTo(cx-18,cy+32); ctx.bezierCurveTo(cx-20,cy+60,cx-16,cy+80,cx-14,cy+95); ctx.lineTo(cx+14,cy+95); ctx.bezierCurveTo(cx+16,cy+80,cx+20,cy+60,cx+18,cy+32); ctx.closePath(); ctx.fill();
+  const caseG=ctx.createLinearGradient(cx-38,cy-55,cx+38,cy+32);
+  caseG.addColorStop(0,'#4a4a58'); caseG.addColorStop(0.4,'#6e6e80'); caseG.addColorStop(1,'#2a2a34');
+  ctx.fillStyle=caseG; ctx.beginPath(); ctx.roundRect(cx-40,cy-58,80,90,16); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.roundRect(cx-40,cy-58,80,90,16); ctx.stroke();
+  const scrG=ctx.createLinearGradient(cx-30,cy-48,cx+30,cy+22);
+  scrG.addColorStop(0,`hsl(${hue+180},80%,18%)`); scrG.addColorStop(1,`hsl(${hue+200},60%,8%)`);
+  ctx.fillStyle=scrG; ctx.beginPath(); ctx.roundRect(cx-30,cy-48,60,70,10); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.9)'; ctx.font='bold 14px "Space Mono",monospace'; ctx.textAlign='center'; ctx.fillText('10:09',cx,cy-22);
+  ctx.fillStyle='rgba(255,255,255,0.45)'; ctx.font='8px "Space Mono",monospace'; ctx.fillText('MON 16 APR',cx,cy-10);
+  ctx.strokeStyle='rgba(255,255,255,0.1)'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(cx,cy+10,14,0,Math.PI*2); ctx.stroke();
+  ctx.strokeStyle=`hsl(${hue},80%,60%)`; ctx.lineWidth=4; ctx.lineCap='round'; ctx.beginPath(); ctx.arc(cx,cy+10,14,-Math.PI/2,-Math.PI/2+Math.PI*1.5); ctx.stroke();
+  ctx.fillStyle='#555565'; ctx.beginPath(); ctx.roundRect(cx+40,cy-20,7,22,3); ctx.fill();
+  ctx.fillStyle=bandG;
+  ctx.beginPath(); ctx.moveTo(cx-18,cy-58); ctx.bezierCurveTo(cx-20,cy-80,cx-16,cy-100,cx-14,cy-110); ctx.lineTo(cx+14,cy-110); ctx.bezierCurveTo(cx+16,cy-100,cx+20,cy-80,cx+18,cy-58); ctx.closePath(); ctx.fill();
+  [hue, hue+120, hue+240].forEach((h2,i)=>{
+    ctx.fillStyle=`hsl(${h2},65%,50%)`; ctx.beginPath(); ctx.arc(cx+55+(i-1)*14,cy+60,5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,0.3)'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx+55+(i-1)*14,cy+60,5,0,Math.PI*2); ctx.stroke();
+  });
+  specHighlight(ctx,cx-22,cy-50,18,6,-0.3);
+  groundShadow(ctx,w,h);
+}
+
+// Bookshelf speaker — walnut + aluminium
+function renderSpeaker(ctx,w,h,r){
+  studioBg(ctx,w,h,200);
+  const cx=w/2, cy=h*0.44, sw=70, sh=110, hue=30+r()*20;
+  const woodG=ctx.createLinearGradient(cx-sw,cy-sh,cx+sw,cy+sh);
+  woodG.addColorStop(0,`hsl(${hue},55%,24%)`); woodG.addColorStop(0.35,`hsl(${hue},60%,30%)`); woodG.addColorStop(0.65,`hsl(${hue},52%,22%)`); woodG.addColorStop(1,`hsl(${hue},58%,18%)`);
+  ctx.fillStyle=woodG; ctx.beginPath(); ctx.roundRect(cx-sw,cy-sh,sw*2,sh*2,6); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(cx-sw,cy-sh,sw*2,sh*2,6); ctx.clip();
+  ctx.strokeStyle='rgba(0,0,0,0.15)'; ctx.lineWidth=0.9;
+  for(let i=0;i<22;i++){
+    const gx=-sw+i*7+r()*3;
+    ctx.beginPath(); ctx.moveTo(cx+gx,cy-sh);
+    for(let y=cy-sh;y<cy+sh;y+=5) ctx.lineTo(cx+gx+Math.sin(y*0.09)*2.5,y);
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(cx-sw,cy-sh,sw*2,sh*2,6); ctx.stroke();
+  const wG=ctx.createRadialGradient(cx,cy+18,3,cx,cy+18,35);
+  wG.addColorStop(0,'#222228'); wG.addColorStop(0.6,'#3a3a44'); wG.addColorStop(1,'#1a1a22');
+  ctx.fillStyle=wG; ctx.beginPath(); ctx.arc(cx,cy+18,38,0,Math.PI*2); ctx.fill();
+  for(let ri=1;ri<5;ri++){ ctx.strokeStyle=`rgba(255,255,255,${0.04+ri*0.01})`; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy+18,ri*8,0,Math.PI*2); ctx.stroke(); }
+  const dcG=ctx.createRadialGradient(cx-3,cy+15,0,cx,cy+18,10);
+  dcG.addColorStop(0,'#555560'); dcG.addColorStop(1,'#2a2a34');
+  ctx.fillStyle=dcG; ctx.beginPath(); ctx.arc(cx,cy+18,9,0,Math.PI*2); ctx.fill();
+  const tG=ctx.createRadialGradient(cx,cy-55,1,cx,cy-55,14);
+  tG.addColorStop(0,'#888898'); tG.addColorStop(1,'#3a3a48');
+  ctx.fillStyle=tG; ctx.beginPath(); ctx.arc(cx,cy-55,14,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(180,185,195,0.14)'; ctx.beginPath(); ctx.roundRect(cx-sw+4,cy-sh+4,sw*2-8,16,4); ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,0.6)'; ctx.beginPath(); ctx.roundRect(cx-18,cy+sh-14,36,8,3); ctx.fill();
+  specHighlight(ctx,cx-45,cy-sh+8,22,7,-0.2);
+  groundShadow(ctx,w,h);
+}
+
+// Gaming mouse — parametric blueprint
+function renderGamingMouse(ctx,w,h,r){
+  blueprintBg(ctx,w,h);
+  const cx=w/2, cy=h*0.48;
+  ctx.strokeStyle='rgba(0,200,255,0.1)'; ctx.lineWidth=0.8; ctx.setLineDash([4,6]);
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,h); ctx.stroke(); ctx.setLineDash([]);
+  const mw=55+r()*10, mh=80+r()*15, archH=28+r()*10;
+  ctx.fillStyle='rgba(0,170,220,0.1)'; ctx.strokeStyle='rgba(0,217,224,0.85)'; ctx.lineWidth=1.5;
+  ctx.beginPath();
+  ctx.moveTo(cx-mw,cy+mh*0.4);
+  ctx.bezierCurveTo(cx-mw-5,cy-mh*0.1, cx-mw+8,cy-mh, cx,cy-mh);
+  ctx.bezierCurveTo(cx+mw-8,cy-mh, cx+mw+5,cy-mh*0.1, cx+mw,cy+mh*0.4);
+  ctx.bezierCurveTo(cx+mw*0.6,cy+mh, cx-mw*0.6,cy+mh, cx-mw,cy+mh*0.4);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle='rgba(255,107,53,0.7)'; ctx.lineWidth=0.8; ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(cx,cy-mh); ctx.lineTo(cx,cy-mh-archH); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,107,53,0.8)'; ctx.beginPath(); ctx.arc(cx,cy-mh,3,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.4)'; ctx.lineWidth=0.9;
+  ctx.beginPath(); ctx.moveTo(cx-6,cy-mh+2); ctx.bezierCurveTo(cx-6,cy-mh+20,cx-mw+12,cy-mh*0.2,cx-mw+8,cy+mh*0.1); ctx.stroke();
+  ctx.fillStyle='rgba(0,200,240,0.12)'; ctx.beginPath(); ctx.roundRect(cx-mw-4,cy-20,12,26,3); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.6)'; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(cx-mw-4,cy-20,12,26,3); ctx.stroke();
+  ctx.fillStyle='rgba(0,200,240,0.18)'; ctx.beginPath(); ctx.ellipse(cx+8,cy-mh*0.5,8,13,0.1,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.7)'; ctx.beginPath(); ctx.ellipse(cx+8,cy-mh*0.5,8,13,0.1,0,Math.PI*2); ctx.stroke();
+  ctx.strokeStyle='rgba(255,107,53,0.3)'; ctx.lineWidth=0.7; ctx.setLineDash([2,4]);
+  ctx.beginPath(); ctx.moveTo(cx+mw+5,cy); ctx.lineTo(cx+mw+30,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx+mw+5,cy-mh); ctx.lineTo(cx+mw+30,cy-mh); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,107,53,0.6)'; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='left';
+  ctx.fillText(`arch: ${archH.toFixed(0)}mm`,cx+mw+8,cy-mh/2+3);
+  ctx.fillStyle='rgba(0,217,224,0.22)'; ctx.textAlign='right';
+  ctx.fillText('6 VARIANTS · 1 FILE',w-12,h-28);
+  dimLine(ctx,cx-mw,cy+mh+16,cx+mw,cy+mh+16,`${(mw*0.5).toFixed(0)} mm`);
+  f360Label(ctx,w,h,r);
+}
+
+// Water bottle — CPG retail
+function renderWaterBottle(ctx,w,h,r){
+  const hue=180+r()*60;
+  studioBg(ctx,w,h,hue);
+  const cx=w/2, base=h*0.74, bh=125+r()*15;
+  const topW=22, midW=28;
+  function bxf(t){ if(t<0.15)return topW*(t/0.15); if(t<0.25)return topW+(midW-topW)*((t-0.15)/0.1); if(t<0.85)return midW; return midW*(1-(t-0.85)/0.15*0.14); }
+  const finishes=['MATTE','GLOSS','RUBBER','METAL'];
+  const fn=finishes[Math.floor(r()*4)];
+  const bodyG=ctx.createLinearGradient(cx-midW,base-bh,cx+midW,base);
+  bodyG.addColorStop(0,`hsl(${hue},40%,65%)`); bodyG.addColorStop(0.35,`hsl(${hue},50%,45%)`); bodyG.addColorStop(0.7,`hsl(${hue},40%,30%)`); bodyG.addColorStop(1,`hsl(${hue},35%,18%)`);
+  ctx.fillStyle=bodyG;
+  ctx.beginPath(); ctx.moveTo(cx,base-bh);
+  for(let t=0;t<=1;t+=0.04) ctx.lineTo(cx+bxf(t),base-bh*(1-t));
+  ctx.lineTo(cx+22,base); ctx.lineTo(cx-22,base);
+  for(let t=1;t>=0;t-=0.04) ctx.lineTo(cx-bxf(t),base-bh*(1-t));
+  ctx.closePath(); ctx.fill();
+  // Shine
+  if(fn==='GLOSS'||fn==='METAL'){ const sg=ctx.createLinearGradient(cx-midW,base-bh*0.85,cx-midW*0.25,base-bh*0.15); sg.addColorStop(0,`hsla(${hue},60%,90%,0.45)`); sg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=sg; ctx.fillRect(cx-midW,base-bh,midW*0.65,bh); }
+  const capG=ctx.createLinearGradient(cx-topW-3,base-bh-22,cx+topW+3,base-bh);
+  capG.addColorStop(0,`hsl(${hue},30%,38%)`); capG.addColorStop(0.5,`hsl(${hue},35%,58%)`); capG.addColorStop(1,`hsl(${hue},30%,28%)`);
+  ctx.fillStyle=capG; ctx.beginPath(); ctx.roundRect(cx-topW-3,base-bh-22,topW*2+6,24,4); ctx.fill();
+  ctx.fillStyle=`hsl(${hue},32%,45%)`; ctx.beginPath(); ctx.ellipse(cx,base-bh-22,topW+3,5,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=`hsla(${hue+30},65%,70%,0.55)`; ctx.font="bold 9px 'Space Mono',monospace"; ctx.textAlign='center'; ctx.fillText(fn,cx,base+18);
+  [hue,hue+90,hue+180,hue+270].forEach((h2,i)=>{ ctx.fillStyle=`hsl(${h2},55%,50%)`; ctx.beginPath(); ctx.arc(cx-21+i*14,base+30,4,0,Math.PI*2); ctx.fill(); });
+  groundShadow(ctx,w,h);
+}
+
+// Portable charger — shelf presence
+function renderPowerBank(ctx,w,h,r){
+  const hue=r()*360;
+  studioBg(ctx,w,h,hue);
+  const cx=w/2, cy=h*0.46, pw=65+r()*20, ph=38+r()*12, pr=10+r()*6;
+  const bodyG=ctx.createLinearGradient(cx-pw,cy-ph,cx+pw,cy+ph);
+  bodyG.addColorStop(0,`hsl(${hue},20%,28%)`); bodyG.addColorStop(0.4,`hsl(${hue},22%,40%)`); bodyG.addColorStop(1,`hsl(${hue},18%,18%)`);
+  ctx.fillStyle=bodyG; ctx.beginPath(); ctx.roundRect(cx-pw,cy-ph,pw*2,ph*2,pr); ctx.fill();
+  for(let i=0;i<80;i++){ ctx.fillStyle=`rgba(255,255,255,${r()*0.04})`; ctx.beginPath(); ctx.arc(cx-pw+r()*(pw*2),cy-ph+r()*(ph*2),0.8,0,Math.PI*2); ctx.fill(); }
+  ctx.strokeStyle='rgba(255,255,255,0.07)'; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(cx-pw+1,cy-ph+1,pw*2-2,ph*2-2,pr); ctx.stroke();
+  ['#2ecc71','#2ecc71','#2ecc71','rgba(255,255,255,0.15)'].forEach((lc,i)=>{
+    const lx=cx-pw+18+i*14, ly=cy-6;
+    ctx.fillStyle=lc; ctx.shadowBlur=lc.startsWith('r')?0:10; ctx.shadowColor=lc;
+    ctx.beginPath(); ctx.arc(lx,ly,3.5,0,Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
+  });
+  const flG=ctx.createRadialGradient(cx-pw+18,cy-6,0,cx-pw+18,cy-6,30);
+  flG.addColorStop(0,'rgba(46,204,113,0.14)'); flG.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=flG; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle='rgba(0,0,0,0.7)'; ctx.beginPath(); ctx.roundRect(cx+pw-6,cy-5,8,10,3); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.lineWidth=0.8; ctx.beginPath(); ctx.roundRect(cx+pw-6,cy-5,8,10,3); ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.arc(cx,cy+8,12,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.22)'; ctx.font="bold 10px 'Space Mono',monospace"; ctx.textAlign='center'; ctx.fillText('20000',cx,cy+12);
+  ctx.fillStyle='rgba(255,255,255,0.12)'; ctx.font="7px 'Space Mono',monospace"; ctx.fillText('mAh',cx,cy+22);
+  specHighlight(ctx,cx-pw*0.6,cy-ph*0.5,22,8,-0.25);
+  groundShadow(ctx,w,h);
+}
+
+
+// ── PSI-STYLE PRECISION HARDWARE RENDERERS ────────────────────────────────────
+
+// Helper: draw a slim pod device body (used in multiple renderers)
+function podBody(ctx, cx, cy, w, h, hue, finish) {
+  // finish: 'anodized'|'brushed'|'matte'
+  const bw = w, bh = h, br = Math.min(w,h)*0.18;
+  const g = ctx.createLinearGradient(cx-bw, cy-bh, cx+bw, cy+bh);
+  if (finish === 'brushed') {
+    g.addColorStop(0,   `hsl(${hue},12%,28%)`);
+    g.addColorStop(0.3, `hsl(${hue},14%,58%)`);
+    g.addColorStop(0.55,`hsl(${hue},12%,70%)`);
+    g.addColorStop(0.7, `hsl(${hue},10%,50%)`);
+    g.addColorStop(1,   `hsl(${hue},10%,22%)`);
+  } else if (finish === 'matte') {
+    g.addColorStop(0,   `hsl(${hue},18%,16%)`);
+    g.addColorStop(0.5, `hsl(${hue},20%,26%)`);
+    g.addColorStop(1,   `hsl(${hue},15%,12%)`);
+  } else { // anodized
+    g.addColorStop(0,   `hsl(${hue},55%,14%)`);
+    g.addColorStop(0.3, `hsl(${hue},60%,32%)`);
+    g.addColorStop(0.55,`hsl(${hue},65%,42%)`);
+    g.addColorStop(0.7, `hsl(${hue},55%,28%)`);
+    g.addColorStop(1,   `hsl(${hue},50%,10%)`);
+  }
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.roundRect(cx-bw, cy-bh, bw*2, bh*2, br); ctx.fill();
+  // Brushed grain lines on brushed finish
+  if (finish === 'brushed') {
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(cx-bw, cy-bh, bw*2, bh*2, br); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 0.7;
+    for (let i = -bh*2; i < bh*2; i += 3) {
+      ctx.beginPath(); ctx.moveTo(cx-bw, cy+i); ctx.lineTo(cx+bw, cy+i+bw*0.15); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // Edge chamfer lines
+  ctx.strokeStyle = finish==='matte' ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.18)';
+  ctx.lineWidth = 0.8;
+  ctx.beginPath(); ctx.roundRect(cx-bw+1, cy-bh+1, bw*2-2, bh*2-2, br); ctx.stroke();
+}
+
+// 1. Slim Pod Device — CMF Study
+function renderSlimPod(ctx, w, h, r) {
+  // Dark backlit studio bg
+  const bg = ctx.createRadialGradient(w*0.5, h*0.35, 20, w*0.5, h*0.5, w*0.7);
+  bg.addColorStop(0, '#1a1a24'); bg.addColorStop(1, '#050508');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,w,h);
+  // Backlight rim glow strip
+  const rimG = ctx.createLinearGradient(0, h*0.2, 0, h*0.75);
+  rimG.addColorStop(0, 'rgba(120,160,255,0.0)');
+  rimG.addColorStop(0.4,'rgba(120,160,255,0.07)');
+  rimG.addColorStop(1, 'rgba(120,160,255,0.0)');
+  ctx.fillStyle = rimG; ctx.fillRect(0,0,w,h);
+
+  const cx = w/2, cy = h*0.46;
+  const hues = [0, 210, 340]; // black/silver tone, arctic blue, rose
+  const finishes = ['anodized','brushed','matte'];
+  const hueVal = Math.floor(r()*360);
+  const finishIdx = Math.floor(r()*3);
+  const finish = finishes[finishIdx];
+  const hue = hues[finishIdx] + hueVal * 0.1;
+
+  // Pod proportions — slim tall rectangle
+  const pw = 28 + r()*8, ph = 88 + r()*18;
+  podBody(ctx, cx, cy, pw, ph, hue, finish);
+
+  // Mouthpiece — tapered top
+  const mpG = ctx.createLinearGradient(cx-pw*0.6, cy-ph, cx+pw*0.6, cy-ph-20);
+  mpG.addColorStop(0, `hsl(${hue},20%,40%)`); mpG.addColorStop(1, `hsl(${hue},15%,25%)`);
+  ctx.fillStyle = mpG;
+  ctx.beginPath();
+  ctx.moveTo(cx-pw*0.6, cy-ph);
+  ctx.bezierCurveTo(cx-pw*0.5, cy-ph-10, cx-pw*0.3, cy-ph-18, cx-pw*0.2, cy-ph-22);
+  ctx.lineTo(cx+pw*0.2, cy-ph-22);
+  ctx.bezierCurveTo(cx+pw*0.3, cy-ph-18, cx+pw*0.5, cy-ph-10, cx+pw*0.6, cy-ph);
+  ctx.closePath(); ctx.fill();
+
+  // LED indicator dot
+  const ledHue = [120, 60, 0][Math.floor(r()*3)];
+  ctx.shadowBlur = 12; ctx.shadowColor = `hsla(${ledHue},90%,55%,0.9)`;
+  ctx.fillStyle = `hsl(${ledHue},85%,58%)`;
+  ctx.beginPath(); ctx.arc(cx, cy+ph*0.55, 2.5, 0, Math.PI*2); ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Fire button
+  const btnG = ctx.createLinearGradient(cx-pw, cy-10, cx-pw+14, cy+10);
+  btnG.addColorStop(0, `hsl(${hue},15%,35%)`); btnG.addColorStop(1, `hsl(${hue},12%,22%)`);
+  ctx.fillStyle = btnG;
+  ctx.beginPath(); ctx.roundRect(cx-pw-1, cy-8, 8, 16, 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 0.7;
+  ctx.beginPath(); ctx.roundRect(cx-pw-1, cy-8, 8, 16, 2); ctx.stroke();
+
+  // USB-C port bottom
+  ctx.fillStyle = 'rgba(0,0,0,0.8)';
+  ctx.beginPath(); ctx.roundRect(cx-8, cy+ph-4, 16, 6, 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 0.5;
+  ctx.beginPath(); ctx.roundRect(cx-8, cy+ph-4, 16, 6, 2); ctx.stroke();
+
+  // Specular highlight
+  specHighlight(ctx, cx-pw*0.5, cy-ph*0.55, pw*0.35, ph*0.08, -0.1);
+
+  // Rim light right edge
+  const rimRight = ctx.createLinearGradient(cx+pw-3, cy-ph, cx+pw+4, cy+ph);
+  rimRight.addColorStop(0,'rgba(140,180,255,0.0)');
+  rimRight.addColorStop(0.5,'rgba(140,180,255,0.22)');
+  rimRight.addColorStop(1,'rgba(140,180,255,0.0)');
+  ctx.fillStyle = rimRight;
+  ctx.beginPath(); ctx.roundRect(cx+pw-4, cy-ph, 8, ph*2, 3); ctx.fill();
+
+  // CMF label
+  const labels = ['ANODIZED BLACK','ARCTIC SILVER','MATTE SLATE'];
+  ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.font = "7px 'Space Mono',monospace"; ctx.textAlign = 'center';
+  ctx.fillText(labels[finishIdx], cx, cy+ph+22);
+
+  groundShadow(ctx, w, h);
+}
+
+// 2. Precision Cartridge Housing — Fusion cross-section
+function renderCartridge(ctx, w, h, r) {
+  blueprintBg(ctx, w, h);
+  const cx = w/2, cy = h*0.48;
+  const cr = 28 + r()*8, ch = 85 + r()*20;
+
+  // Construction axis lines
+  ctx.strokeStyle = 'rgba(0,200,255,0.1)'; ctx.lineWidth = 0.8; ctx.setLineDash([4,6]);
+  ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Outer shell profile — left half cross-section
+  ctx.fillStyle = 'rgba(0,170,220,0.1)'; ctx.strokeStyle = 'rgba(0,217,224,0.85)'; ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy-ch);
+  ctx.lineTo(cx+cr, cy-ch+8);
+  ctx.lineTo(cx+cr, cy+ch-10);
+  ctx.bezierCurveTo(cx+cr, cy+ch, cx+cr*0.6, cy+ch, cx, cy+ch);
+  ctx.stroke();
+  // Mirror (right half, lighter)
+  ctx.strokeStyle = 'rgba(0,217,224,0.35)'; ctx.setLineDash([3,4]);
+  ctx.beginPath();
+  ctx.moveTo(cx, cy-ch);
+  ctx.lineTo(cx-cr, cy-ch+8);
+  ctx.lineTo(cx-cr, cy+ch-10);
+  ctx.bezierCurveTo(cx-cr, cy+ch, cx-cr*0.6, cy+ch, cx, cy+ch);
+  ctx.stroke(); ctx.setLineDash([]);
+
+  // Internal air path channel
+  const icr = cr*0.38;
+  ctx.strokeStyle = 'rgba(0,217,224,0.6)'; ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx+icr, cy-ch+12);
+  ctx.lineTo(cx+icr, cy+ch*0.5);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx-icr, cy-ch+12);
+  ctx.lineTo(cx-icr, cy+ch*0.5);
+  ctx.stroke();
+  // Air path label
+  ctx.fillStyle = 'rgba(0,217,224,0.4)'; ctx.font = "7px 'Space Mono',monospace"; ctx.textAlign = 'left';
+  ctx.fillText('AIR PATH', cx+icr+4, cy);
+
+  // Thread runout — bottom 30% of barrel
+  const threadStart = cy + ch*0.45;
+  ctx.strokeStyle = 'rgba(0,217,224,0.55)'; ctx.lineWidth = 0.7;
+  const pitch = 5, threads = 8;
+  for (let i = 0; i < threads; i++) {
+    const ty = threadStart + i*pitch;
+    // Crest line
+    ctx.beginPath(); ctx.moveTo(cx+icr+2, ty); ctx.lineTo(cx+cr-1, ty); ctx.stroke();
+    // Root line (offset)
+    ctx.strokeStyle = 'rgba(0,217,224,0.25)';
+    ctx.beginPath(); ctx.moveTo(cx+icr+2, ty+pitch*0.5); ctx.lineTo(cx+cr-3, ty+pitch*0.5); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,217,224,0.55)';
+  }
+  // Thread label
+  ctx.fillStyle = 'rgba(0,217,224,0.5)'; ctx.textAlign = 'right';
+  ctx.fillText('M10×1.0', cx-cr-6, threadStart+threads*pitch*0.5);
+
+  // O-ring groove
+  const og = cy - ch*0.15;
+  ctx.strokeStyle = 'rgba(255,107,53,0.8)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(cx+cr-3, og-3); ctx.lineTo(cx+cr-3, og+3); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,107,53,0.4)'; ctx.lineWidth = 0.8; ctx.setLineDash([2,3]);
+  ctx.beginPath(); ctx.moveTo(cx+cr+4, og); ctx.lineTo(cx+cr+22, og); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(255,107,53,0.65)'; ctx.textAlign = 'left';
+  ctx.fillText('O-RING GRV', cx+cr+6, og-3);
+
+  // Top mouthpiece taper
+  ctx.strokeStyle = 'rgba(0,217,224,0.7)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx+cr, cy-ch+8); ctx.lineTo(cx+cr*0.55, cy-ch); ctx.stroke();
+  // Mouthpiece ellipse top
+  ctx.beginPath(); ctx.ellipse(cx, cy-ch, cr*0.55, 4, 0, 0, Math.PI*2); ctx.stroke();
+
+  // Dimension lines
+  dimLine(ctx, cx+cr+14, cy-ch, cx+cr+14, cy+ch, `${(ch*0.48).toFixed(1)} mm`);
+  dimLine(ctx, cx, cy+ch+18, cx+cr, cy+ch+18, `ø${(cr*0.48).toFixed(1)} mm`);
+  f360Label(ctx, w, h, r);
+}
+
+// 3. Device Family — 3 colourways lineup
+function renderDeviceFamily(ctx, w, h, r) {
+  const bg = ctx.createRadialGradient(w*0.5, h*0.3, 10, w*0.5, h*0.55, w*0.75);
+  bg.addColorStop(0, '#161620'); bg.addColorStop(1, '#050508');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,w,h);
+
+  // Reflection floor
+  const floorY = h*0.74;
+  const fl = ctx.createLinearGradient(0, floorY, 0, h);
+  fl.addColorStop(0,'rgba(255,255,255,0.04)'); fl.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle = fl; ctx.fillRect(0, floorY, w, h-floorY);
+  ctx.strokeStyle='rgba(255,255,255,0.06)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,floorY); ctx.lineTo(w,floorY); ctx.stroke();
+
+  const devices = [
+    { hue:0,   finish:'matte',   label:'MATTE BLACK',  cx:w*0.22 },
+    { hue:210, finish:'brushed', label:'ARCTIC SILVER', cx:w*0.5  },
+    { hue:220, finish:'anodized',label:'DEEP NAVY',     cx:w*0.78 },
+  ];
+  const pw = 20, ph = 72;
+  const cy = h*0.44;
+
+  devices.forEach((d, i) => {
+    // Shadow under each device
+    const sh = ctx.createRadialGradient(d.cx, floorY+2, 1, d.cx, floorY+4, 22);
+    sh.addColorStop(0,'rgba(0,0,0,0.5)'); sh.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle = sh; ctx.fillRect(d.cx-30, floorY-4, 60, 20);
+
+    // Reflection (inverted, faded)
+    ctx.save();
+    ctx.globalAlpha = 0.12;
+    ctx.transform(1,0,0,-1,0,floorY*2);
+    podBody(ctx, d.cx, cy, pw, ph, d.hue, d.finish);
+    ctx.restore();
+
+    // Device body
+    podBody(ctx, d.cx, cy, pw, ph, d.hue, d.finish);
+
+    // Mouthpiece
+    const mpG = ctx.createLinearGradient(d.cx-pw*0.55, cy-ph-2, d.cx+pw*0.55, cy-ph-18);
+    mpG.addColorStop(0,`hsl(${d.hue},15%,35%)`); mpG.addColorStop(1,`hsl(${d.hue},12%,22%)`);
+    ctx.fillStyle = mpG;
+    ctx.beginPath();
+    ctx.moveTo(d.cx-pw*0.6,cy-ph); ctx.bezierCurveTo(d.cx-pw*0.5,cy-ph-8,d.cx-pw*0.25,cy-ph-16,d.cx-pw*0.15,cy-ph-19);
+    ctx.lineTo(d.cx+pw*0.15,cy-ph-19); ctx.bezierCurveTo(d.cx+pw*0.25,cy-ph-16,d.cx+pw*0.5,cy-ph-8,d.cx+pw*0.6,cy-ph);
+    ctx.closePath(); ctx.fill();
+
+    // LED
+    const ledHues = [120,180,60];
+    ctx.shadowBlur=10; ctx.shadowColor=`hsl(${ledHues[i]},90%,55%)`;
+    ctx.fillStyle=`hsl(${ledHues[i]},85%,60%)`; ctx.beginPath(); ctx.arc(d.cx,cy+ph*0.52,2,0,Math.PI*2); ctx.fill();
+    ctx.shadowBlur=0;
+
+    // Spec highlight
+    specHighlight(ctx, d.cx-pw*0.45, cy-ph*0.5, pw*0.3, ph*0.07, -0.1);
+
+    // Label
+    ctx.fillStyle='rgba(255,255,255,0.25)'; ctx.font="6px 'Space Mono',monospace"; ctx.textAlign='center';
+    ctx.fillText(d.label, d.cx, floorY+16);
+
+    // Rim light
+    const rimG = ctx.createLinearGradient(d.cx+pw-2, cy-ph, d.cx+pw+4, cy+ph);
+    rimG.addColorStop(0,'rgba(180,210,255,0.0)'); rimG.addColorStop(0.5,'rgba(180,210,255,0.18)'); rimG.addColorStop(1,'rgba(180,210,255,0.0)');
+    ctx.fillStyle=rimG; ctx.beginPath(); ctx.roundRect(d.cx+pw-3,cy-ph,6,ph*2,2); ctx.fill();
+  });
+
+  // Subtle backlight sweep across all three
+  const sweep = ctx.createLinearGradient(0, h*0.15, w, h*0.7);
+  sweep.addColorStop(0,'rgba(80,100,200,0.0)'); sweep.addColorStop(0.5,'rgba(80,100,200,0.06)'); sweep.addColorStop(1,'rgba(80,100,200,0.0)');
+  ctx.fillStyle=sweep; ctx.fillRect(0,0,w,h);
+}
+
+// 4. Milled Aluminium Shell — F360 + Blender split
+function renderMilledShell(ctx, w, h, r) {
+  const hue = 200 + r()*40;
+  // LEFT: Fusion pocketing drawing
+  blueprintBg(ctx, w/2, h);
+  const lx = w/4, ly = h*0.47;
+  // Shell outline isometric
+  const sw2 = 40, sh2 = 70, dep = 22;
+  ctx.fillStyle='rgba(0,170,220,0.09)'; ctx.strokeStyle='rgba(0,217,224,0.8)'; ctx.lineWidth=1.2;
+  // Front face
+  ctx.beginPath(); ctx.roundRect(lx-sw2, ly-sh2, sw2*2, sh2*2, 5); ctx.fill(); ctx.stroke();
+  // Top isometric face
+  ctx.fillStyle='rgba(0,200,240,0.12)';
+  ctx.beginPath();
+  ctx.moveTo(lx-sw2,ly-sh2); ctx.lineTo(lx-sw2+dep,ly-sh2-dep*0.55);
+  ctx.lineTo(lx+sw2+dep,ly-sh2-dep*0.55); ctx.lineTo(lx+sw2,ly-sh2); ctx.closePath();
+  ctx.fill(); ctx.strokeStyle='rgba(0,217,224,0.7)'; ctx.stroke();
+  // Right side
+  ctx.fillStyle='rgba(0,120,170,0.14)';
+  ctx.beginPath();
+  ctx.moveTo(lx+sw2,ly-sh2); ctx.lineTo(lx+sw2+dep,ly-sh2-dep*0.55);
+  ctx.lineTo(lx+sw2+dep,ly+sh2-dep*0.55); ctx.lineTo(lx+sw2,ly+sh2); ctx.closePath();
+  ctx.fill(); ctx.strokeStyle='rgba(0,217,224,0.5)'; ctx.stroke();
+  // Pocketing lines on front face
+  ctx.strokeStyle='rgba(0,217,224,0.3)'; ctx.lineWidth=0.8; ctx.setLineDash([2,3]);
+  ctx.beginPath(); ctx.roundRect(lx-sw2+6, ly-sh2+6, sw2*2-12, sh2*2-12, 3); ctx.stroke();
+  // Wall thickness annotation
+  ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(255,107,53,0.6)'; ctx.lineWidth=0.8;
+  ctx.beginPath(); ctx.moveTo(lx-sw2, ly); ctx.lineTo(lx-sw2+6, ly); ctx.stroke();
+  ctx.fillStyle='rgba(255,107,53,0.6)'; ctx.font="7px 'Space Mono',monospace"; ctx.textAlign='left';
+  ctx.fillText('1.2mm', lx-sw2+8, ly+3);
+  ctx.fillStyle='rgba(0,217,224,0.4)'; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('FUSION 360', lx, h-16);
+  f360Label(ctx, w/2, h, r);
+
+  // RIGHT: Blender anodized render
+  const rBg = ctx.createRadialGradient(w*0.72, h*0.32, 5, w*0.75, h/2, w*0.35);
+  rBg.addColorStop(0,`hsl(${hue},10%,16%)`); rBg.addColorStop(1,'hsl(0,0%,4%)');
+  ctx.fillStyle=rBg; ctx.fillRect(w/2, 0, w/2, h);
+  const rx=w*0.74, ry=h*0.46, rpw=32, rph=65;
+  // Anodized body
+  const aG = ctx.createLinearGradient(rx-rpw, ry-rph, rx+rpw, ry+rph);
+  aG.addColorStop(0,   `hsl(${hue},50%,12%)`);
+  aG.addColorStop(0.28,`hsl(${hue},55%,32%)`);
+  aG.addColorStop(0.55,`hsl(${hue},60%,46%)`);
+  aG.addColorStop(0.75,`hsl(${hue},50%,28%)`);
+  aG.addColorStop(1,   `hsl(${hue},45%,10%)`);
+  ctx.fillStyle=aG; ctx.beginPath(); ctx.roundRect(rx-rpw,ry-rph,rpw*2,rph*2,rpw*0.2); ctx.fill();
+  // Brushed grain
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(rx-rpw,ry-rph,rpw*2,rph*2,rpw*0.2); ctx.clip();
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=0.6;
+  for(let i=-rph*2;i<rph*2;i+=2.5){ctx.beginPath();ctx.moveTo(rx-rpw,ry+i);ctx.lineTo(rx+rpw,ry+i+rpw*0.12);ctx.stroke();}
+  ctx.restore();
+  // Chamfer highlight
+  ctx.strokeStyle=`rgba(180,220,255,0.35)`; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(rx-rpw+2,ry-rph+4); ctx.lineTo(rx+rpw-2,ry-rph+4); ctx.stroke();
+  // Pocketing recess on face
+  ctx.fillStyle='rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.roundRect(rx-rpw+5,ry-rph+10,rpw*2-10,rph*2-20,4); ctx.fill();
+  ctx.strokeStyle=`hsl(${hue},40%,45%)`; ctx.lineWidth=0.6;
+  ctx.beginPath(); ctx.roundRect(rx-rpw+5,ry-rph+10,rpw*2-10,rph*2-20,4); ctx.stroke();
+  specHighlight(ctx, rx-rpw*0.55, ry-rph*0.6, rpw*0.4, rph*0.06, -0.1);
+  // Rim light
+  const rRim=ctx.createLinearGradient(rx+rpw-2,ry-rph,rx+rpw+4,ry+rph);
+  rRim.addColorStop(0,'rgba(160,200,255,0)'); rRim.addColorStop(0.5,'rgba(160,200,255,0.28)'); rRim.addColorStop(1,'rgba(160,200,255,0)');
+  ctx.fillStyle=rRim; ctx.beginPath(); ctx.roundRect(rx+rpw-3,ry-rph,6,rph*2,2); ctx.fill();
+  ctx.fillStyle=`hsla(${hue},50%,55%,0.3)`; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('BLENDER 4.x',w*0.75,h-16);
+  // Divider
+  ctx.strokeStyle='rgba(255,255,255,0.06)'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,255,255,0.15)'; ctx.font='13px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('→',w/2,h/2+5);
+}
+
+// 5. Button & Port Detail Study — Fusion close-up
+function renderButtonDetail(ctx, w, h, r) {
+  blueprintBg(ctx, w, h);
+  const cx = w/2, cy = h*0.46;
+
+  // Shell side-wall cross-section context
+  ctx.fillStyle='rgba(0,150,200,0.07)'; ctx.strokeStyle='rgba(0,217,224,0.6)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.roundRect(cx-95, cy-80, 190, 160, 4); ctx.fill(); ctx.stroke();
+
+  // Wall thickness lines
+  ctx.strokeStyle='rgba(0,217,224,0.25)'; ctx.lineWidth=0.8; ctx.setLineDash([2,3]);
+  ctx.beginPath(); ctx.roundRect(cx-87, cy-72, 174, 144, 3); ctx.stroke(); ctx.setLineDash([]);
+
+  // ── FIRE BUTTON (left side) ──
+  const bx = cx-65, by = cy-12;
+  // Button recess
+  ctx.fillStyle='rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.roundRect(bx-18, by, 18, 24, 2); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.7)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.roundRect(bx-18, by, 18, 24, 2); ctx.stroke();
+  // Button cap
+  const btG=ctx.createLinearGradient(bx-18,by,bx,by+24);
+  btG.addColorStop(0,'rgba(80,90,110,0.9)'); btG.addColorStop(1,'rgba(40,45,60,0.9)');
+  ctx.fillStyle=btG; ctx.beginPath(); ctx.roundRect(bx-15, by+2, 12, 20, 2); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.roundRect(bx-15, by+2, 12, 20, 2); ctx.stroke();
+  // Spring symbol inside
+  ctx.strokeStyle='rgba(0,217,224,0.4)'; ctx.lineWidth=0.8;
+  for(let i=0;i<4;i++){
+    ctx.beginPath(); ctx.moveTo(bx-10,by+5+i*3); ctx.lineTo(bx-7,by+6+i*3); ctx.stroke();
+  }
+  // Silicone overmould zone
+  ctx.strokeStyle='rgba(255,107,53,0.7)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.roundRect(bx-19, by-1, 20, 26, 3); ctx.stroke();
+  ctx.fillStyle='rgba(255,107,53,0.12)'; ctx.beginPath(); ctx.roundRect(bx-19, by-1, 20, 26, 3); ctx.fill();
+  // Callout
+  ctx.strokeStyle='rgba(255,107,53,0.4)'; ctx.lineWidth=0.7; ctx.setLineDash([2,3]);
+  ctx.beginPath(); ctx.moveTo(bx-30,by+12); ctx.lineTo(bx-55,by+12); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,107,53,0.7)'; ctx.font="7px 'Space Mono',monospace"; ctx.textAlign='right';
+  ctx.fillText('OVERMOULD',bx-57,by+15);
+
+  // IP gasket groove at top
+  const gvy = by-8;
+  ctx.strokeStyle='rgba(185,255,60,0.8)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(bx-18,gvy); ctx.lineTo(bx,gvy); ctx.stroke();
+  ctx.strokeStyle='rgba(185,255,60,0.35)'; ctx.lineWidth=0.7; ctx.setLineDash([2,3]);
+  ctx.beginPath(); ctx.moveTo(bx-9,gvy-2); ctx.lineTo(bx-9,gvy-14); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(185,255,60,0.7)'; ctx.textAlign='center';
+  ctx.fillText('IP GASKET GRV',bx-9,gvy-17);
+
+  // ── USB-C PORT (right side) ──
+  const px = cx+30, py = cy-10;
+  ctx.fillStyle='rgba(0,0,0,0.7)'; ctx.beginPath(); ctx.roundRect(px, py, 28, 20, 4); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.8)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.roundRect(px, py, 28, 20, 4); ctx.stroke();
+  // USB-C internal oval
+  ctx.fillStyle='rgba(0,0,0,0.9)'; ctx.beginPath(); ctx.ellipse(px+14,py+10,8,4,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(0,217,224,0.5)'; ctx.beginPath(); ctx.ellipse(px+14,py+10,8,4,0,0,Math.PI*2); ctx.stroke();
+  // Port surround callout
+  ctx.strokeStyle='rgba(0,217,224,0.35)'; ctx.lineWidth=0.7; ctx.setLineDash([2,3]);
+  ctx.beginPath(); ctx.moveTo(px+28,py+10); ctx.lineTo(px+50,py+10); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(0,217,224,0.65)'; ctx.textAlign='left';
+  ctx.fillText('USB-C',px+52,py+7);
+  ctx.fillText('IP54 SEAL',px+52,py+16);
+
+  // Logo deboss recess — center
+  ctx.strokeStyle='rgba(0,217,224,0.4)'; ctx.lineWidth=1; ctx.setLineDash([2,4]);
+  ctx.beginPath(); ctx.roundRect(cx-14,cy+28,28,14,3); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(0,217,224,0.3)'; ctx.font="7px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('LOGO DEBOSS',cx,cy+39);
+
+  dimLine(ctx, cx-95, cy+88, cx+95, cy+88, '52.4 mm');
+  f360Label(ctx, w, h, r);
+}
+
+// 6. Consumer Device + Retail Packaging — split view
+function renderDevicePack(ctx, w, h, r) {
+  const hue = r()*360;
+  // LEFT: Fusion — box dieline
+  blueprintBg(ctx, w/2, h);
+  const lx=w/4, ly=h*0.46, bw=52, bh=38, bd=22;
+  // Box isometric
+  ctx.fillStyle='rgba(0,170,220,0.09)'; ctx.strokeStyle='rgba(0,217,224,0.8)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.rect(lx-bw, ly-bh, bw*2, bh*2); ctx.fill(); ctx.stroke();
+  // Top face
+  ctx.fillStyle='rgba(0,200,240,0.12)';
+  ctx.beginPath();
+  ctx.moveTo(lx-bw,ly-bh); ctx.lineTo(lx-bw+bd,ly-bh-bd*0.55);
+  ctx.lineTo(lx+bw+bd,ly-bh-bd*0.55); ctx.lineTo(lx+bw,ly-bh); ctx.closePath();
+  ctx.fill(); ctx.strokeStyle='rgba(0,217,224,0.7)'; ctx.stroke();
+  // Right face
+  ctx.fillStyle='rgba(0,120,170,0.14)';
+  ctx.beginPath();
+  ctx.moveTo(lx+bw,ly-bh); ctx.lineTo(lx+bw+bd,ly-bh-bd*0.55);
+  ctx.lineTo(lx+bw+bd,ly+bh-bd*0.55); ctx.lineTo(lx+bw,ly+bh); ctx.closePath();
+  ctx.fill(); ctx.strokeStyle='rgba(0,217,224,0.5)'; ctx.stroke();
+  // Magnetic clasp callout on top edge
+  ctx.strokeStyle='rgba(185,255,60,0.7)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(lx-bw+8, ly-bh); ctx.lineTo(lx-bw+8+18, ly-bh); ctx.stroke();
+  ctx.strokeStyle='rgba(185,255,60,0.35)'; ctx.lineWidth=0.7; ctx.setLineDash([2,3]);
+  ctx.beginPath(); ctx.moveTo(lx-bw+17,ly-bh); ctx.lineTo(lx-bw+5,ly-bh-22); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(185,255,60,0.6)'; ctx.font="7px 'Space Mono',monospace"; ctx.textAlign='left';
+  ctx.fillText('MAG CLASP',lx-bw+2,ly-bh-25);
+  ctx.fillStyle='rgba(0,217,224,0.4)'; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('FUSION 360',lx,h-16);
+  f360Label(ctx,w/2,h,r);
+
+  // RIGHT: Blender — device + box hero render
+  const rBg=ctx.createRadialGradient(w*0.72,h*0.35,5,w*0.75,h*0.5,w*0.38);
+  rBg.addColorStop(0,`hsl(${hue},8%,14%)`); rBg.addColorStop(1,'hsl(0,0%,4%)');
+  ctx.fillStyle=rBg; ctx.fillRect(w/2,0,w/2,h);
+  const rx=w*0.72, ry=h*0.46;
+
+  // Packaging box (behind, offset)
+  const boxG=ctx.createLinearGradient(rx+6,ry-32,rx+6+40,ry+32);
+  boxG.addColorStop(0,`hsl(${hue},15%,22%)`); boxG.addColorStop(0.5,`hsl(${hue},18%,32%)`); boxG.addColorStop(1,`hsl(${hue},12%,14%)`);
+  ctx.fillStyle=boxG;
+  ctx.beginPath(); ctx.roundRect(rx+8,ry-30,42,60,3); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=0.8;
+  ctx.beginPath(); ctx.roundRect(rx+8,ry-30,42,60,3); ctx.stroke();
+  // Box lid line
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(rx+9,ry-14); ctx.lineTo(rx+49,ry-14); ctx.stroke();
+  // Subtle logo on box
+  ctx.fillStyle='rgba(255,255,255,0.07)'; ctx.font="bold 9px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('RA',rx+29,ry+8);
+
+  // Foreground device
+  const dG=ctx.createLinearGradient(rx-18,ry-60,rx+18,ry+60);
+  dG.addColorStop(0,`hsl(${hue},50%,12%)`); dG.addColorStop(0.3,`hsl(${hue},55%,32%)`);
+  dG.addColorStop(0.55,`hsl(${hue},62%,44%)`); dG.addColorStop(0.75,`hsl(${hue},52%,28%)`); dG.addColorStop(1,`hsl(${hue},45%,10%)`);
+  ctx.fillStyle=dG; ctx.shadowBlur=20; ctx.shadowColor=`hsla(${hue},60%,40%,0.4)`;
+  ctx.beginPath(); ctx.roundRect(rx-16,ry-58,32,116,6); ctx.fill();
+  ctx.shadowBlur=0;
+  // Mouthpiece
+  ctx.fillStyle=`hsl(${hue},20%,28%)`;
+  ctx.beginPath(); ctx.moveTo(rx-10,ry-58); ctx.bezierCurveTo(rx-9,ry-68,rx-6,ry-74,rx-4,ry-77); ctx.lineTo(rx+4,ry-77); ctx.bezierCurveTo(rx+6,ry-74,rx+9,ry-68,rx+10,ry-58); ctx.closePath(); ctx.fill();
+  // LED
+  ctx.shadowBlur=10; ctx.shadowColor=`hsl(${hue+120},90%,55%)`;
+  ctx.fillStyle=`hsl(${hue+120},85%,60%)`; ctx.beginPath(); ctx.arc(rx,ry+44,2,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  // Spec + rim light
+  specHighlight(ctx,rx-10,ry-46,7,rh=>{},0);
+  ctx.fillStyle='rgba(255,255,255,0.2)'; ctx.beginPath(); ctx.ellipse(rx-10,ry-46,7,3,-0.15,0,Math.PI*2); ctx.fill();
+  const rimR=ctx.createLinearGradient(rx+16,ry-58,rx+22,ry+58);
+  rimR.addColorStop(0,'rgba(180,210,255,0)'); rimR.addColorStop(0.5,'rgba(180,210,255,0.22)'); rimR.addColorStop(1,'rgba(180,210,255,0)');
+  ctx.fillStyle=rimR; ctx.beginPath(); ctx.roundRect(rx+14,ry-58,8,116,3); ctx.fill();
+
+  ctx.fillStyle=`hsla(${hue},50%,60%,0.3)`; ctx.font="8px 'Space Mono',monospace"; ctx.textAlign='center';
+  ctx.fillText('BLENDER 4.x',w*0.75,h-16);
+  // Divider
+  ctx.strokeStyle='rgba(255,255,255,0.06)'; ctx.lineWidth=1; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,255,255,0.15)'; ctx.font='13px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('→',w/2,h/2+5);
+}
+
+// ── ROUTER — each project gets its own renderer ────────────────────────────────
+const RENDERERS = {
+  'Organic Character Head':           renderCharacterHead,
+  'Torus Knot Study':                 renderTorusKnot,
+  'Membrane Cloth Study':             renderClothMembrane,
+  'Product: Earbuds':                 renderEarbuds,
+  'Hard-Surface Bracket':             renderBracket,
+  'Spore Colony Macro':               renderSporeColony,
+  'Subdivision Surface Vessel':       renderVessel,
+  'Ergonomic Handle v4':              renderHandle,
+  'Snap-Fit Assembly':                renderSnapFit,
+  'Wearable Band Concept':            renderWristBand,
+  'Packaging Box Structure':          renderPackaging,
+  'Mechanical Bracket v2':            renderSnapFit,
+  'Product: Desk Lamp':               renderDeskLamp,
+  'Consumer Earbud Case':             renderEarbudCase,
+  'Mechanical Keyboard Hero Shot':    renderKeyboard,
+  'True Wireless Headphone':          renderHeadphone,
+  'Smartwatch Design System':         renderSmartwatch,
+  'Premium Speaker Cabinet':          renderSpeaker,
+  'Gaming Mouse — Ergonomic Rework':   renderGamingMouse,
+  'Water Bottle — Retail Refresh':     renderWaterBottle,
+  'Portable Charger — Shelf Presence': renderPowerBank,
+  // PSI-style hardware
+  'Slim Pod Device — CMF Study':       renderSlimPod,
+  'Precision Cartridge Housing':       renderCartridge,
+  'Device Family — 3 Colourways':      renderDeviceFamily,
+  'Milled Aluminium Shell':            renderMilledShell,
+  'Button & Port Detail Study':        renderButtonDetail,
+  'Consumer Device — Retail Pack':     renderDevicePack,
+};
+
+function drawCard(canvas, sw, seed, w, h, projName) {
+  const ctx = canvas.getContext('2d');
+  canvas.width=w; canvas.height=h;
+  const r=RNG(seed);
+  const fn = RENDERERS[projName];
+  if(fn){ fn(ctx,w,h,r); return; }
+  // Fallback
+  studioBg(ctx,w,h,r()*360);
+}
+
+// ── Stats ─────────────────────────────────────────────────────────────────────
+function makeStats(r, sw) {
+  const isFusion = sw==='fusion'||sw==='both';
+  return {
+    polys: isFusion
+      ? (500+Math.floor(r()*8000)).toLocaleString()
+      : (5000+Math.floor(r()*995000)).toLocaleString(),
+    verts: isFusion
+      ? (200+Math.floor(r()*4000)).toLocaleString()
+      : (2000+Math.floor(r()*450000)).toLocaleString(),
+    iter: 1+Math.floor(r()*5),
+    render: sw==='fusion'
+      ? 'N/A'
+      : (0.4+r()*14).toFixed(1)+'s',
+    samples: sw==='fusion'
+      ? 'CAD'
+      : [128,256,512,1024,2048][Math.floor(r()*5)]
+  };
+}
+
+// ── Build card ────────────────────────────────────────────────────────────────
+let projects=[], currentFilter='all';
+
+function buildCard(proj, idx, seed) {
+  const r=RNG(seed);
+  const stats=makeStats(r, proj.sw);
+  const complexity=20+Math.floor(r()*80);
+
+  const div=document.createElement('div');
+  div.className='card';
+  div.style.animationDelay=`${idx*0.06}s`;
+  div.dataset.filter=proj.filter;
+
+  div.innerHTML=`
+    <div class="canvas-wrap"><canvas></canvas></div>
+    <div class="card-overlay"></div>
+    ${proj.impact ? `<div class="impact-chip"><span class="impact-val">${proj.impact}</span><span class="impact-lbl">${proj.impactLabel}</span></div>` : ''}
+    <div class="card-actions">
+      <button class="action-btn" onclick="openModal(event,${seed},${idx})">↗ Expand</button>
+      <button class="action-btn" onclick="regenCard(event,${idx})">⟳ Regen</button>
+    </div>
+    <div class="card-info">
+      <div>
+        <div class="card-name">${proj.name}</div>
+        <div class="card-type">${proj.typeLabel}</div>
+      </div>
+      <div class="card-badge ${proj.badgeClass}">${proj.badge}</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">POLY <span>${stats.polys}</span></div>
+      <div class="stat-item">VERTS <span>${stats.verts}</span></div>
+      <div class="stat-item">${proj.sw==='fusion'?'ITER':'RENDER'} <span>${proj.sw==='fusion'?stats.iter+'×':stats.render}</span></div>
+      <div class="stat-item">SAMPLES <span>${stats.samples}</span></div>
+    </div>
+    <div class="complexity-bar" style="width:${complexity}%"></div>
+  `;
+
+  const canvas=div.querySelector('canvas');
+  setTimeout(()=>drawCard(canvas,proj.sw,seed,canvas.offsetWidth*2||640,(canvas.offsetWidth*2||640)*0.75,proj.name),55);
+
+  div._proj=proj; div._seed=seed; div._stats=stats;
+  return div;
+}
+
+// ── Gallery ───────────────────────────────────────────────────────────────────
+function generateAll() {
+  const g=document.getElementById('gallery');
+  g.innerHTML=''; projects=[];
+  PROJECTS.forEach((p,i)=>{
+    const seed=Math.floor(Math.random()*999983)+i*31;
+    const card=buildCard(p,i,seed);
+    projects.push({card,seed,proj:p,stats:card._stats});
+    g.appendChild(card);
+  });
+  applyFilter();
+  document.getElementById('project-count').textContent=projects.length;
+}
+
+function addProject() {
+  const proj=PROJECTS[Math.floor(Math.random()*PROJECTS.length)];
+  const seed=Math.floor(Math.random()*999983);
+  const idx=projects.length;
+  const card=buildCard(proj,idx,seed);
+  projects.push({card,seed,proj,stats:card._stats});
+  document.getElementById('gallery').appendChild(card);
+  applyFilter();
+  document.getElementById('project-count').textContent=projects.length;
+}
+
+function regenCard(e,idx){
+  e.stopPropagation();
+  const {card,proj}=projects[idx];
+  const ns=Math.floor(Math.random()*999983);
+  projects[idx].seed=ns;
+  const canvas=card.querySelector('canvas');
+  drawCard(canvas,proj.sw,ns,canvas.offsetWidth*2||640,(canvas.offsetWidth*2||640)*0.75,proj.name);
+}
+
+function setFilter(btn,type){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter=type;
+  applyFilter();
+}
+
+function applyFilter(){
+  projects.forEach(({card})=>{
+    const show=currentFilter==='all'
+      ||card.dataset.filter===currentFilter
+      ||(currentFilter==='blender'&&(card._proj.sw==='blender'||card._proj.sw==='both'))
+      ||(currentFilter==='fusion'&&(card._proj.sw==='fusion'||card._proj.sw==='both'));
+    card.style.display=show?'block':'none';
+  });
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+function openModal(e,seed,idx){
+  e.stopPropagation();
+  const item=projects[idx]; if(!item)return;
+  const {proj,stats}=item;
+  document.getElementById('modal-title').textContent=proj.name;
+  document.getElementById('modal-desc').textContent=proj.desc;
+  document.getElementById('modal-tags').innerHTML=proj.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('modal-stats').innerHTML=`
+    <div class="modal-stat"><span class="val">${stats.polys}</span><span class="lbl">Polygons</span></div>
+    <div class="modal-stat"><span class="val">${stats.verts}</span><span class="lbl">Vertices</span></div>
+    <div class="modal-stat"><span class="val">${proj.sw==='fusion'?stats.iter+'×':stats.render}</span><span class="lbl">${proj.sw==='fusion'?'Iterations':'Render Time'}</span></div>
+    <div class="modal-stat"><span class="val">${stats.samples}</span><span class="lbl">Samples</span></div>
+  `;
+  document.getElementById('modal-sw').innerHTML=`<span class="tag ${proj.badgeClass}" style="border-color:currentColor">${proj.badge}</span>`;
+  const mc=document.getElementById('modal-canvas');
+  drawCard(mc,proj.sw,seed,1280,720,proj.name);
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e){
+  if(e.target===document.getElementById('modal')) document.getElementById('modal').classList.remove('open');
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+document.getElementById('ts').textContent=new Date().toLocaleTimeString();
+generateAll();
+</script>
+</body>
+</html>
